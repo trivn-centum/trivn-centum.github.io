@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="only light">
+<meta name="color-scheme" content="light">
 <title>트리븐 센텀 | 방문예약 안내</title>
 <style>
 :root {
-  color-scheme: only light;
+  color-scheme: light;
   --navy: #0B1B3D;
   --navy-deep: #07122B;
   --navy-menu: #0B1B3D;
@@ -69,9 +68,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .catbar::-webkit-scrollbar { display: none; }
 .cat-link {
   flex: 0 0 auto;
+  display: inline-flex; align-items: center; height: 40px;
   font-size: 13px; font-weight: 700; color: var(--muted);
-  white-space: nowrap; padding: 9px 0;
+  white-space: nowrap; padding: 0 2px; line-height: 1;
   letter-spacing: -0.02em;
+  border-top: 2px solid transparent;
   border-bottom: 2px solid transparent;
 }
 .cat-link.active { color: var(--navy); border-bottom-color: var(--blue); }
@@ -375,6 +376,13 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 }
 .lb-img {
   max-width: 96%; max-height: 86vh; transform-origin: center center; transition: transform 0.05s linear;
+}
+@media (prefers-color-scheme: dark) {
+  .btn-gold, .bar-btn-sub {
+    background: #10244D !important;
+    color: #E8D5B2 !important;
+    border: 1.5px solid #C8A262 !important;
+  }
 }
 </style>
 </head>
