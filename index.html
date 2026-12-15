@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>트리븐 센텀 | 방문예약 안내</title>
+<style>
+:root {
+  --navy: #0B1B3D;
+  --navy-deep: #07122B;
+  --navy-menu: #0B1B3D;
+  --blue: #1C4BB8;
+  --gold: #C8A262;
+  --gold-light: #E8D5B2;
+  --bg: #F6F7FA;
+  --card: #FFFFFF;
+  --text: #161B26;
+  --muted: #5E687B;
+  --line: #E3E7F0;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  background: var(--bg); color: var(--text);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+body { padding-top: 102px; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* Fixed Header + Category Bar */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  height: 62px;
+  background: rgba(11, 27, 61, 0.98);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 0 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.brand-logo { height: 34px; width: auto; filter: brightness(0) invert(1); }
+.brand-sub { font-size: 11px; color: var(--gold-light); letter-spacing: 0.1em; font-weight: 600; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; background: transparent;
+  transition: background 0.15s;
+}
+.icon-btn:active { background: rgba(255,255,255,0.14); }
+
+/* Clean Text Category Bar */
+.catbar {
+  position: fixed; top: 62px; left: 0; right: 0; z-index: 59;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 16px; height: 40px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.catbar::-webkit-scrollbar { display: none; }
+.cat-link {
+  flex: 0 0 auto;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  white-space: nowrap; padding: 9px 0;
+  letter-spacing: -0.02em;
+  border-bottom: 2px solid transparent;
+}
+.cat-link.active { color: var(--navy); border-bottom-color: var(--blue); }
+
+/* Fullscreen Navy Menu Drawer (58742 style) */
+.drawer {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--navy-menu);
+  color: #fff;
+  display: none; flex-direction: column;
+  overflow-y: auto;
+  padding: 18px 22px calc(32px + env(safe-area-inset-bottom));
+}
+.drawer.open { display: flex; }
+.drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 18px;
+}
+.drawer-close {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 26px; font-weight: 300;
+}
+.menu-group { border-bottom: 1px solid rgba(255,255,255,0.14); }
+.menu-head {
+  width: 100%; padding: 20px 2px;
+  display: flex; align-items: center; justify-content: space-between;
+  color: #fff; text-align: left;
+}
+.menu-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.menu-en { font-size: 11px; letter-spacing: 0.14em; color: rgba(255,255,255,0.55); margin-left: 10px; font-weight: 500; }
+.menu-plus { font-size: 24px; font-weight: 300; color: rgba(255,255,255,0.85); }
+.menu-sub { display: none; padding: 0 0 16px 4px; flex-direction: column; gap: 12px; }
+.menu-group.expanded .menu-sub { display: flex; }
+.menu-link {
+  font-size: 16px; color: rgba(255,255,255,0.82);
+  padding: 4px 0; text-align: left;
+}
+.menu-link.active-link { color: var(--gold-light); font-weight: 700; }
+.drawer-foot {
+  margin-top: auto; padding-top: 28px; text-align: center;
+}
+.drawer-tel { font-size: 22px; font-weight: 800; letter-spacing: 0.02em; margin-top: 4px; }
+.drawer-addr { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 6px; }
+
+/* Popup Modal (58726 style) */
+.popup-backdrop {
+  position: fixed; inset: 0; z-index: 110;
+  background: rgba(5, 10, 24, 0.72);
+  backdrop-filter: blur(4px);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px 16px;
+}
+.popup-backdrop.open { display: flex; }
+.popup-stage {
+  position: relative; width: 100%; max-width: 360px;
+  display: flex; align-items: center; justify-content: center;
+}
+.popup-img {
+  width: 100%; border-radius: 6px;
+  box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+}
+.popup-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.4);
+  color: #fff; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.popup-arrow.prev { left: -10px; }
+.popup-arrow.next { right: -10px; }
+.popup-dots {
+  display: flex; gap: 6px; margin-top: 12px;
+}
+.popup-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.35);
+}
+.popup-dot.active { background: #fff; width: 18px; border-radius: 99px; }
+.popup-actions {
+  display: flex; gap: 10px; margin-top: 14px;
+}
+.popup-btn-ghost {
+  padding: 10px 18px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.45);
+  color: #fff; font-size: 13px; font-weight: 600;
+  background: rgba(255,255,255,0.08);
+}
+.popup-btn-close {
+  padding: 10px 24px; border-radius: 999px;
+  background: var(--navy-menu); color: #fff;
+  font-size: 13px; font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Views (홈=전체 스크롤, 개별 탭=해당 페이지만 전환) */
+.view { display: none; padding-bottom: 32px; }
+.view:last-of-type { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+body.mode-all .view { display: block; }
+body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.flow-sec { padding: 40px 16px; border-top: 1px solid var(--line); }
+.flow-sec.alt { background: #fff; }
+.flow-inner { max-width: 720px; margin: 0 auto; }
+.container { max-width: 720px; margin: 0 auto; padding: 20px 16px; }
+.top-fab {
+  position: fixed; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 54;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(11, 27, 61, 0.84); color: #fff;
+  display: none; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-size: 13px; font-weight: 800;
+}
+.top-fab.show { display: flex; }
+
+/* Restored Architectural Hero */
+.hero {
+  position: relative; min-height: 440px;
+  background: var(--navy-deep); color: #fff;
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 48px 22px 36px;
+}
+.hero-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0;
+  transition: opacity 1.3s ease-in-out;
+}
+.hero-bg.show { opacity: 0.6; }
+.hero-grad {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(7,18,43,0.3) 0%, rgba(7,18,43,0.72) 58%, rgba(7,18,43,0.96) 100%);
+}
+.hero-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; width: 100%; }
+.hero-eyebrow {
+  font-size: 11.5px; letter-spacing: 0.16em; color: var(--gold-light);
+  font-weight: 700; margin-bottom: 10px;
+}
+.hero-title {
+  font-size: 30px; font-weight: 800; line-height: 1.26; letter-spacing: -0.025em;
+  margin: 0 0 12px;
+}
+.hero-desc {
+  font-size: 14.5px; color: rgba(255,255,255,0.86); margin: 0 0 22px; font-weight: 500;
+}
+.hero-offer {
+  display: inline-block; padding: 8px 14px;
+  border-left: 2px solid var(--gold);
+  background: rgba(255,255,255,0.08);
+  font-size: 13.5px; font-weight: 700; color: #fff;
+  margin-bottom: 20px;
+}
+.hero-cta-row { display: flex; gap: 10px; }
+.btn-gold {
+  flex: 1; text-align: center; padding: 14px 16px; border-radius: 6px;
+  background: var(--gold); color: #0B1B3D; font-weight: 800; font-size: 14.5px;
+}
+.btn-outline {
+  flex: 1; text-align: center; padding: 14px 16px; border-radius: 6px;
+  background: transparent; color: #fff;
+  border: 1px solid rgba(255,255,255,0.38); font-weight: 700; font-size: 14.5px;
+}
+
+/* Section & Cards */
+.sec-head { margin-bottom: 14px; }
+.sec-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--blue); text-transform: uppercase; }
+.sec-title { font-size: 21px; font-weight: 800; margin: 3px 0 4px; letter-spacing: -0.02em; }
+.sec-sub { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+.card {
+  background: var(--card); border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line); margin-bottom: 14px;
+  box-shadow: 0 3px 12px rgba(11,27,61,0.04);
+}
+.card-body { padding: 16px; }
+.card-title { font-size: 16.5px; font-weight: 800; margin: 0 0 6px; }
+.card-text { font-size: 13.5px; color: var(--muted); margin: 0; }
+.zoomable { cursor: zoom-in; position: relative; }
+.zoom-hint {
+  position: absolute; right: 10px; bottom: 10px;
+  background: rgba(7,18,43,0.72); color: #fff;
+  font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+}
+
+/* Home Quick Hub */
+.hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+.hub-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; text-align: left;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.hub-card-tag { font-size: 11px; font-weight: 700; color: var(--blue); }
+.hub-card-name { font-size: 15px; font-weight: 800; color: var(--text); }
+.hub-card-desc { font-size: 12px; color: var(--muted); }
+
+/* Premium Cards */
+.prem-card {
+  background: #fff; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line); margin-bottom: 14px;
+}
+.prem-banner { position: relative; height: 150px; overflow: hidden; }
+.prem-banner img { width: 100%; height: 100%; object-fit: cover; }
+.prem-banner-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(7,18,43,0.1) 0%, rgba(7,18,43,0.82) 100%);
+  padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
+}
+.prem-num { font-size: 11px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.1em; }
+.prem-name { font-size: 18px; font-weight: 800; margin-top: 2px; }
+.prem-list { list-style: none; padding: 14px 16px; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+.prem-list li { font-size: 13.5px; color: #2D3546; padding-left: 12px; position: relative; }
+.prem-list li::before { content: "•"; position: absolute; left: 0; color: var(--blue); font-weight: 800; }
+
+/* Park & Centum Grids */
+.two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.photo-tile {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.photo-tile img { width: 100%; height: 115px; object-fit: cover; }
+.photo-tile-label { padding: 9px 10px; font-size: 13px; font-weight: 700; text-align: center; }
+
+.valley-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.valley-item {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px;
+}
+.valley-name { font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+.valley-desc { font-size: 13px; color: var(--muted); }
+
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.chip {
+  background: #EEF2FA; color: var(--navy);
+  font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+}
+
+/* Unit Tabs */
+.unit-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.unit-tab {
+  flex: 0 0 auto; padding: 9px 14px; border-radius: 10px;
+  background: #fff; border: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--muted);
+}
+.unit-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.unit-meta {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  padding: 12px; background: #F5F7FB; border-radius: 10px; margin-bottom: 12px;
+}
+.unit-meta-item { text-align: center; }
+.unit-meta-k { font-size: 11px; color: var(--muted); }
+.unit-meta-v { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+/* KV Table */
+.kv-row {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px;
+}
+.kv-row:last-child { border-bottom: none; }
+.kv-k { color: var(--muted); flex: 0 0 92px; font-weight: 600; }
+.kv-v { text-align: right; font-weight: 700; color: var(--text); }
+
+/* Sticky Bottom Bar (pill style like reference) */
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+  background: linear-gradient(180deg, rgba(246,247,250,0) 0%, rgba(246,247,250,0.92) 35%, rgba(246,247,250,0.98) 100%);
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  display: flex; gap: 10px;
+}
+.bar-btn-sub {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+  height: 48px; padding: 0 12px; border-radius: 999px;
+  background: var(--gold); color: #0B1B3D; font-weight: 800; font-size: 14.5px;
+  white-space: nowrap; box-shadow: 0 6px 18px rgba(11,27,61,0.16);
+}
+.bar-btn-main {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+  height: 48px; padding: 0 12px; border-radius: 999px;
+  background: var(--navy); color: #fff; font-weight: 800; font-size: 14.5px;
+  white-space: nowrap; box-shadow: 0 6px 18px rgba(11,27,61,0.22);
+}
+
+/* Lightbox with Pinch & Button Zoom */
+.lightbox {
+  position: fixed; inset: 0; z-index: 150;
+  background: rgba(4, 8, 18, 0.94);
+  display: none; flex-direction: column;
+}
+.lightbox.open { display: flex; }
+.lb-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; color: #fff;
+}
+.lb-title { font-size: 14px; font-weight: 700; }
+.lb-controls { display: flex; gap: 8px; align-items: center; }
+.lb-btn {
+  padding: 6px 11px; border-radius: 8px;
+  background: rgba(255,255,255,0.16); color: #fff; font-size: 13px; font-weight: 700;
+}
+.lb-stage {
+  flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  touch-action: none;
+}
+.lb-img {
+  max-width: 96%; max-height: 86vh; transform-origin: center center; transition: transform 0.05s linear;
+}
+</style>
+</head>
+<body class="mode-all">
+
+<!-- Top Header -->
+<header class="topbar">
+  <div class="brand-wrap" onclick="goView('home')">
+    <img class="brand-logo" src="assets/trivn_logo.png" alt="TRIVN 트리븐 센텀">
+  </div>
+  <div class="top-actions">
+    <a class="icon-btn" href="tel:1555-2064" aria-label="전화상담">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <button class="icon-btn" onclick="openDrawer()" aria-label="전체메뉴 열기">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Clean Text Category Bar -->
+<nav class="catbar" aria-label="카테고리">
+  <button class="cat-link active" data-view="view-home" onclick="goView('view-home')">홈</button>
+  <button class="cat-link" data-view="view-premium" onclick="goView('view-premium')">프리미엄</button>
+  <button class="cat-link" data-view="view-park" onclick="goView('view-park')">명장공원</button>
+  <button class="cat-link" data-view="view-centum" onclick="goView('view-centum')">센텀2지구</button>
+  <button class="cat-link" data-view="view-complex" onclick="goView('view-complex')">단지·커뮤니티</button>
+  <button class="cat-link" data-view="view-unit" onclick="goView('view-unit')">평면도</button>
+  <button class="cat-link" data-view="view-visit" onclick="goView('view-visit')">현장위치</button>
+  <button class="cat-link" onclick="pickMenu('homeRsv')" style="color:var(--blue);">방문예약</button>
+</nav>
+
+<!-- Fullscreen Navy Menu Drawer -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="brand-wrap" onclick="goView('home'); closeDrawer();">
+      <img class="brand-logo" src="assets/trivn_logo.png" alt="TRIVN 트리븐 센텀">
+    </div>
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="메뉴 닫기">✕</button>
+  </div>
+
+  <div class="menu-group">
+    <button class="menu-head" onclick="toggleGroup(this)">
+      <span><span class="menu-title">사업안내</span><span class="menu-en">BUSINESS</span></span>
+      <span class="menu-plus">+</span>
+    </button>
+    <div class="menu-sub">
+      <button class="menu-link" onclick="pickMenu('view-home')">메인 홈</button>
+      <button class="menu-link" onclick="pickMenu('view-complex')">사업개요 · 단지</button>
+      <button class="menu-link" onclick="pickMenu('view-visit')">현장 위치</button>
+    </div>
+  </div>
+
+  <div class="menu-group expanded">
+    <button class="menu-head" onclick="toggleGroup(this)">
+      <span><span class="menu-title">프리미엄</span><span class="menu-en">PREMIUM</span></span>
+      <span class="menu-plus">−</span>
+    </button>
+    <div class="menu-sub">
+      <button class="menu-link" onclick="pickMenu('view-premium')">프리미엄</button>
+      <button class="menu-link" onclick="pickMenu('view-park')">공원 프로젝트</button>
+      <button class="menu-link" onclick="pickMenu('view-centum')">센텀2지구 개발현황</button>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <button class="menu-head" onclick="toggleGroup(this)">
+      <span><span class="menu-title">단지안내</span><span class="menu-en">COMPLEX</span></span>
+      <span class="menu-plus">+</span>
+    </button>
+    <div class="menu-sub">
+      <button class="menu-link" onclick="pickMenu('view-complex')">단지 조감도</button>
+      <button class="menu-link" onclick="pickMenu('commSec')">커뮤니티 시설</button>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <button class="menu-head" onclick="toggleGroup(this)">
+      <span><span class="menu-title">세대안내</span><span class="menu-en">UNIT</span></span>
+      <span class="menu-plus">+</span>
+    </button>
+    <div class="menu-sub">
+      <button class="menu-link" onclick="pickMenu('view-unit')">평면도 (75 · 84A/B/C · 114)</button>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <button class="menu-head" onclick="toggleGroup(this)">
+      <span><span class="menu-title">방문안내</span><span class="menu-en">RESERVATION</span></span>
+      <span class="menu-plus">+</span>
+    </button>
+    <div class="menu-sub">
+      <button class="menu-link" onclick="pickMenu('homeRsv')">방문 상담 예약</button>
+    </div>
+  </div>
+
+  <div class="drawer-foot">
+    <div style="font-size:12px; color:rgba(255,255,255,0.7);">분양문의</div>
+    <a href="tel:1555-2064" class="drawer-tel">1555-2064</a>
+    <div class="drawer-addr">사전 방문예약 시 모델하우스 주소를 보내드립니다</div>
+  </div>
+</aside>
+
+<!-- Official Popup Modal -->
+<div class="popup-backdrop" id="popupModal">
+  <div class="popup-stage">
+    <img id="popupImg" class="popup-img" src="assets/popup_1.png" alt="트리븐 센텀 안내">
+  </div>
+  <div class="popup-actions">
+    <button class="popup-btn-ghost" onclick="hidePopupToday()">오늘 하루 안 보기</button>
+    <button class="popup-btn-close" onclick="closePopup()">닫기</button>
+  </div>
+</div>
+
+<!-- VIEW: HOME -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <img class="hero-bg show" src="assets/trivn_c1.jpg" alt="트리븐 센텀 1단지 조감도">
+    <img class="hero-bg" src="assets/park_pano.jpg" alt="명장공원과 트리븐 센텀">
+    <img class="hero-bg" src="assets/cen_view.jpg" alt="센텀 일대 야경">
+    <img class="hero-bg" src="assets/trivn_c2.jpg" alt="트리븐 센텀 2단지 조감도">
+    <div class="hero-grad"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">DOOSAN ENERBILITY · 1,644 HOUSEHOLDS</div>
+      <h1 class="hero-title">공원의 가치와<br>센텀의 미래를 잇는 곳</h1>
+      <p class="hero-desc">부산시민공원 1.7배 명장공원(약 78만㎡)을 품은 대단지</p>
+      <div class="hero-offer">입주시까지 1,000만원 · 선착순 동·호수 지정</div>
+      <div class="hero-cta-row">
+        <button class="btn-gold" onclick="scrollToHomeForm()" style="display:flex;align-items:center;justify-content:center;gap:7px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>방문 상담 예약</span>
+        </button>
+        <a class="btn-outline" href="tel:1555-2064" style="display:flex;align-items:center;justify-content:center;gap:7px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>1555-2064</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Full-Width Reservation Section -->
+  <div id="homeRsv" style="background:#fff; border-bottom:1px solid var(--line); padding:30px 18px 28px;">
+    <div style="max-width:680px; margin:0 auto;">
+      <div class="sec-eyebrow">VISIT RESERVATION</div>
+      <h2 class="sec-title" style="margin-bottom:4px;">방문 상담 예약</h2>
+      <p class="sec-sub" style="margin-bottom:18px;">일정을 남겨주시면 확인 후 모델하우스 주소를 문자로 보내드립니다.</p>
+      <form id="homeRsvForm" onsubmit="submitHomeRsv(event)" style="display:flex; flex-direction:column; gap:11px;">
+        <input id="hrName" type="text" required placeholder="성함 *" style="width:100%; padding:13px 14px; border:1px solid #D8DEE9; border-radius:8px; font-size:14.5px; font-family:inherit; background:#FAFBFD;">
+        <input id="hrPhone" type="tel" required placeholder="휴대폰 번호 * (010-0000-0000)" style="width:100%; padding:13px 14px; border:1px solid #D8DEE9; border-radius:8px; font-size:14.5px; font-family:inherit; background:#FAFBFD;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin:0 0 4px 2px;">방문 희망일</label>
+            <input id="hrDate" type="text" required placeholder="방문 희망일 *" onfocus="this.type='date'; if(this.showPicker) try{this.showPicker();}catch(e){}" onblur="if(!this.value)this.type='text'" style="width:100%; padding:12px 11px; border:1px solid #D8DEE9; border-radius:8px; font-size:14px; font-family:inherit; background:#FAFBFD;">
+          </div>
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin:0 0 4px 2px;">희망 시간</label>
+            <select id="hrTime" required style="width:100%; padding:12px 11px; border:1px solid #D8DEE9; border-radius:8px; font-size:14px; font-family:inherit; background:#FAFBFD;">
+            <option value="">희망 시간 선택</option>
+            <option value="오전 10:00">오전 10:00</option>
+            <option value="오전 10:30">오전 10:30</option>
+            <option value="오전 11:00">오전 11:00</option>
+            <option value="오전 11:30">오전 11:30</option>
+            <option value="오후 12:00">오후 12:00</option>
+            <option value="오후 12:30">오후 12:30</option>
+            <option value="오후 1:00">오후 1:00</option>
+            <option value="오후 1:30">오후 1:30</option>
+            <option value="오후 2:00">오후 2:00</option>
+            <option value="오후 2:30">오후 2:30</option>
+            <option value="오후 3:00">오후 3:00</option>
+            <option value="오후 3:30">오후 3:30</option>
+            <option value="오후 4:00">오후 4:00</option>
+            <option value="오후 4:30">오후 4:30</option>
+            <option value="오후 5:00">오후 5:00</option>
+            <option value="오후 5:30">오후 5:30</option>
+          </select>
+          </div>
+        </div>
+        <select id="hrType" style="width:100%; padding:13px 14px; border:1px solid #D8DEE9; border-radius:8px; font-size:14px; font-family:inherit; background:#FAFBFD;">
+          <option value="84㎡A">관심 타입 · 84㎡A</option>
+          <option value="84㎡B">관심 타입 · 84㎡B</option>
+          <option value="84㎡C">관심 타입 · 84㎡C</option>
+          <option value="75㎡">관심 타입 · 75㎡</option>
+          <option value="114㎡">관심 타입 · 114㎡</option>
+          <option value="상담 후 결정">상담 후 결정</option>
+        </select>
+        <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); cursor:pointer; padding:2px 0;">
+          <input type="checkbox" required checked style="width:16px; height:16px;">
+          <span>[필수] 방문예약 안내를 위한 개인정보 수집·이용에 동의합니다.</span>
+        </label>
+        <button type="submit" style="width:100%; padding:15px; border-radius:8px; background:var(--navy); color:#fff; font-size:15px; font-weight:800; margin-top:2px;">방문 상담 예약하기</button>
+      </form>
+      <div id="hrDone" style="display:none; margin-top:14px; padding:14px; border-radius:8px; background:#EEF4FF; color:var(--navy); font-size:13.5px; font-weight:700; text-align:center;">
+        방문예약 접수가 완료되었습니다. 확인 후 모델하우스 주소를 문자로 보내드리겠습니다.
+      </div>
+      <p style="margin:12px 0 0; font-size:12.5px; color:var(--blue); font-weight:600; text-align:center;">
+        ※ 사전 방문예약 접수 시 모델하우스 주소를 문자로 보내드립니다.
+      </p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:26px;">
+    <div class="card">
+      <div class="zoomable" onclick="openLightbox('assets/sec5_map.jpg', '트리븐 센텀 입지 조감 일러스트')">
+        <img src="assets/sec5_map.jpg" alt="입지 조감 일러스트">
+        <span class="zoom-hint">크게 보기</span>
+      </div>
+      <div class="card-body">
+        <div class="sec-eyebrow">LOCATION</div>
+        <h3 class="card-title" style="margin-top:4px;">공원을 가진 새로운 센텀시티</h3>
+        <p class="card-text">약 78만㎡ 명장공원과 약 191만㎡ 센텀2지구가 하나의 생활권으로 이어집니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: PREMIUM -->
+<section class="view" id="view-premium">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">TRIVN CENTUM PREMIUM</div>
+      <h2 class="sec-title">트리븐 센텀 6대 프리미엄</h2>
+      <p class="sec-sub">공원의 가치부터 두산에너빌리티의 브랜드 신뢰까지</p>
+    </div>
+
+    <div class="prem-card">
+      <div class="prem-banner">
+        <img src="assets/prem_park.jpg" alt="공원의 가치">
+        <div class="prem-banner-overlay">
+          <span class="prem-num">PREMIUM 01 · 공원의 가치</span>
+          <span class="prem-name">부산시민공원 1.7배의 규모!</span>
+        </div>
+      </div>
+      <ul class="prem-list">
+        <li>약 78만㎡(23만여 평) 공원과 도심 인프라를 누리는 1,644세대</li>
+        <li>자연과 문화, 쉼과 예술을 모티브로 부산을 대표하는 디자인 공원</li>
+        <li>높은 인기와 프리미엄으로 입증된 민간공원 특례사업의 희소가치</li>
+      </ul>
+    </div>
+
+    <div class="prem-card">
+      <div class="prem-banner">
+        <img src="assets/prem_vision.jpg" alt="센텀의 비전">
+        <div class="prem-banner-overlay">
+          <span class="prem-num">PREMIUM 02 · 센텀의 비전</span>
+          <span class="prem-name">센텀2지구의 배후 주거지!</span>
+        </div>
+      </div>
+      <ul class="prem-list">
+        <li>2단지 동측 경계에서 센텀2지구 진입도로까지 약 320m 직선거리</li>
+        <li>컨벤션·전시·상업 기능이 집중된 센텀2지구 특별계획구역 근접 입지</li>
+        <li>8만 4천여 개 일자리를 예상하는 센텀2지구의 직접 배후 주거단지</li>
+      </ul>
+    </div>
+
+    <div class="prem-card">
+      <div class="prem-banner">
+        <img src="assets/prem_edu.jpg" alt="우수한 교육">
+        <div class="prem-banner-overlay">
+          <span class="prem-num">PREMIUM 03 · 우수한 교육</span>
+          <span class="prem-name">동래권 학군과 센텀2지구 교육특구!</span>
+        </div>
+      </div>
+      <ul class="prem-list">
+        <li>동래권 학군 입지와 센텀2지구 완성 시 기대되는 미래 교육환경</li>
+        <li>해운대구, 동래구의 풍부한 교육 인프라와 학원가 이용</li>
+        <li>삼어초, 반안초, 혜화초 인접으로 가깝게 누리는 안심 통학권</li>
+      </ul>
+    </div>
+
+    <div class="prem-card">
+      <div class="prem-banner">
+        <img src="assets/prem_traffic.jpg" alt="더커진 센텀">
+        <div class="prem-banner-overlay">
+          <span class="prem-num">PREMIUM 04 · 더커진 센텀</span>
+          <span class="prem-name">부산의 미래와 교통 인프라 집중!</span>
+        </div>
+      </div>
+      <ul class="prem-list">
+        <li>센텀시티~재송~센텀2지구로 이어지는 수영강 주거 벨트의 새로운 중심</li>
+        <li>‘연산제2센텀선’, ‘반송터널’ 등 해운대~연산·동래권 교통계획 수혜</li>
+        <li>수영강 인근 선호도 상승 및 주변 재개발에 따른 환경개선 기대</li>
+      </ul>
+    </div>
+
+    <div class="prem-card">
+      <div class="prem-banner">
+        <img src="assets/prem_complex.jpg" alt="다갖춘 단지">
+        <div class="prem-banner-overlay">
+          <span class="prem-num">PREMIUM 05 · 다갖춘 단지</span>
+          <span class="prem-name">밖은 예술 공원, 안은 품격 단지!</span>
+        </div>
+      </div>
+      <ul class="prem-list">
+        <li>아트센터, 예술정원, 숲속도서관, 축구장 등 내 집 앞의 특별한 일상</li>
+        <li>중소형 단지에서 보기 드문 세대당 약 1.84대 이상의 넉넉한 주차</li>
+        <li>휘트니스, 사우나, 클럽라운지, 실내골프연습장 등 수준 높은 커뮤니티</li>
+      </ul>
+    </div>
+
+    <div class="prem-card">
+      <div class="prem-banner">
+        <img src="assets/prem_brand.jpg" alt="신뢰의 두산그룹">
+        <div class="prem-banner-overlay">
+          <span class="prem-num">PREMIUM 06 · 신뢰의 두산그룹</span>
+          <span class="prem-name">서울숲 트리마제의 두산에너빌리티!</span>
+        </div>
+      </div>
+      <ul class="prem-list">
+        <li>두산그룹이 부산에 처음 선보이는 주거문화의 새로운 패러다임</li>
+        <li>서울숲 트리마제로 검증된 두산에너빌리티의 기술력과 신뢰</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: PARK PROJECT -->
+<section class="view" id="view-park">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">AMAZING GARDEN PROJECT</div>
+      <h2 class="sec-title">명장공원 민간공원조성 특례사업</h2>
+      <p class="sec-sub">약 78만㎡(23만여 평) 공원 속 단 1,644세대 대단지</p>
+    </div>
+
+    <div class="card">
+      <img src="assets/park_pano.jpg" alt="공원 속 트리븐 센텀 조감도">
+      <div class="card-body">
+        <div class="kv-row"><span class="kv-k">특례사업규모</span><span class="kv-v">781,720㎡ (변경절차 이행중)</span></div>
+        <div class="kv-row"><span class="kv-k">공원지역</span><span class="kv-v">700,113㎡</span></div>
+        <div class="kv-row"><span class="kv-k">비공원지역</span><span class="kv-v">81,607㎡</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="zoomable" onclick="openLightbox('assets/park_map.png', '명장공원 시설 배치 일러스트')">
+        <img src="assets/park_map.png" alt="명장공원 시설 배치 일러스트">
+        <span class="zoom-hint">터치하여 크게 보기</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">명장공원 4대 테마 밸리</h3>
+        <div class="valley-list">
+          <div class="valley-item">
+            <div class="valley-name">아트 밸리</div>
+            <div class="valley-desc">예술광장, 아트센터, 예술놀이공간, 아뜰리에, 거울연못, 숲갤러리</div>
+          </div>
+          <div class="valley-item">
+            <div class="valley-name">커뮤니티 밸리</div>
+            <div class="valley-desc">숲속도서관, 축구장, 숲정원, 포레스트워크, 예술정원, 야생화정원, 족구장·농구장</div>
+          </div>
+          <div class="valley-item">
+            <div class="valley-name">생태주제정원</div>
+            <div class="valley-desc">책읽는정원, 생태커뮤니티정원, 생태예술산책로, 생태예술마당</div>
+          </div>
+          <div class="valley-item">
+            <div class="valley-name">예술공원 둘레길</div>
+            <div class="valley-desc">쉼터, 곁길정원, 당산제당, 꿈의놀이터, 주민텃밭</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-grid">
+      <div class="photo-tile"><img src="assets/park_t1.jpg" alt="포레스트워크"><div class="photo-tile-label">포레스트워크</div></div>
+      <div class="photo-tile"><img src="assets/park_t2.jpg" alt="예술정원"><div class="photo-tile-label">예술정원</div></div>
+      <div class="photo-tile"><img src="assets/park_t3.jpg" alt="숲속도서관"><div class="photo-tile-label">숲속도서관</div></div>
+      <div class="photo-tile"><img src="assets/park_t4.jpg" alt="축구장"><div class="photo-tile-label">축구장</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: CENTUM 2 -->
+<section class="view" id="view-centum">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">AMAZING CENTUM</div>
+      <h2 class="sec-title">부산의 새로운 미래경제 중심축</h2>
+      <p class="sec-sub">센텀시티의 1.6배! 센텀시티와 이어지는 새로운 센텀시티</p>
+    </div>
+
+    <div class="card">
+      <img src="assets/cen_view.jpg" alt="수영강과 센텀 일대 야경">
+      <div class="card-body">
+        <h3 class="card-title">약 191만㎡(약 58만 평), 제2의 판교</h3>
+        <p class="card-text">센텀2지구는 단순한 산업단지를 넘어 기존 센텀시티와 연계된 글로벌 혁신도시, 국제도시 부산의 상징적 신도시로 추진되고 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="zoomable" onclick="openLightbox('assets/cen_aerial.jpg', '센텀2지구 도시첨단산업단지 조감도')">
+        <img src="assets/cen_aerial.jpg" alt="센텀2지구 도시첨단산업단지 조감도">
+        <span class="zoom-hint">터치하여 크게 보기</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">센텀2지구 도시첨단산업단지 조성사업</h3>
+        <div class="kv-row"><span class="kv-k">면적</span><span class="kv-v">약 191만㎡ (약 58만 평)</span></div>
+        <div class="kv-row"><span class="kv-k">총 사업비</span><span class="kv-v">약 2조 411억 원</span></div>
+        <div class="kv-row"><span class="kv-k">사업시행자</span><span class="kv-v">부산광역시, 부산도시공사</span></div>
+        <div class="kv-row"><span class="kv-k">개발방식</span><span class="kv-v">도시첨단산업단지 + 도심융합특구</span></div>
+        <div class="kv-row"><span class="kv-k">추진일정</span><span class="kv-v">2022년 ~ 2032년</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">개발목표</h3>
+        <ul class="prem-list" style="padding:4px 0 0;">
+          <li>AI, ICT·로봇·디지털 콘텐츠 등 첨단산업 클러스터</li>
+          <li>연구개발(R&amp;D)와 스타트업 중심 혁신 생태계 구축</li>
+          <li>기업·대학·연구기관이 협력하는 산학연 혁신거점</li>
+          <li>스마트 복합도시 조성 및 청년일자리·글로벌 기업 유치</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-grid" style="margin-bottom:14px;">
+      <div class="photo-tile"><img src="assets/cen_ai.jpg" alt="AI·ICT 클러스터"><div class="photo-tile-label">AI · ICT · 로봇</div></div>
+      <div class="photo-tile"><img src="assets/cen_esc.jpg" alt="첨단 업무지구"><div class="photo-tile-label">글로벌 첨단 업무지구</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">핵심 유치 산업</h3>
+        <div class="chip-wrap">
+          <span class="chip">인공지능(AI)</span>
+          <span class="chip">ICT · 소프트웨어</span>
+          <span class="chip">로봇산업</span>
+          <span class="chip">미래모빌리티</span>
+          <span class="chip">디지털콘텐츠</span>
+          <span class="chip">스마트제조 · 바이오</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: COMPLEX & COMMUNITY -->
+<section class="view" id="view-complex">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">COMPLEX SUMMARY</div>
+      <h2 class="sec-title">트리븐 센텀 1·2단지 개요</h2>
+      <p class="sec-sub">총 1,644세대 브랜드 대단지</p>
+    </div>
+
+    <div class="card">
+      <div class="zoomable" onclick="openLightbox('assets/trivn_c1.jpg', '트리븐 센텀 1단지 조감도')">
+        <img src="assets/trivn_c1.jpg" alt="1단지 조감도">
+        <span class="zoom-hint">터치하여 크게 보기</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">트리븐 센텀 1단지 (852세대)</h3>
+        <div class="kv-row"><span class="kv-k">사업위치</span><span class="kv-v">부산 해운대구 반여동 1167-3 일원</span></div>
+        <div class="kv-row"><span class="kv-k">대지면적</span><span class="kv-v">36,336㎡</span></div>
+        <div class="kv-row"><span class="kv-k">공급타입</span><span class="kv-v">75㎡ · 84㎡A·B·C · 114㎡</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="zoomable" onclick="openLightbox('assets/trivn_c2.jpg', '트리븐 센텀 2단지 조감도')">
+        <img src="assets/trivn_c2.jpg" alt="2단지 조감도">
+        <span class="zoom-hint">터치하여 크게 보기</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">트리븐 센텀 2단지 (792세대)</h3>
+        <div class="kv-row"><span class="kv-k">사업위치</span><span class="kv-v">부산 해운대구 반여동 610-5 일원</span></div>
+        <div class="kv-row"><span class="kv-k">대지면적</span><span class="kv-v">33,976㎡</span></div>
+        <div class="kv-row"><span class="kv-k">공급타입</span><span class="kv-v">75㎡ · 84㎡A·B·C · 114㎡</span></div>
+      </div>
+    </div>
+
+    <div id="commSec" class="sec-head" style="margin-top:24px;">
+      <div class="sec-eyebrow">COMMUNITY</div>
+      <h2 class="sec-title">단지 안에서 완성되는 커뮤니티</h2>
+      <p class="sec-sub">1·2단지 각각 운영되는 다채로운 생활·운동 공간</p>
+    </div>
+
+    <div class="two-grid" style="margin-bottom:12px;">
+      <div class="photo-tile"><img src="assets/comm_1.jpg" alt="북카페"><div class="photo-tile-label">북카페 (작은도서관)</div></div>
+      <div class="photo-tile"><img src="assets/comm_2.jpg" alt="사우나"><div class="photo-tile-label">단지별 힐링 사우나</div></div>
+    </div>
+    <div class="card">
+      <img src="assets/comm_3.jpg" alt="휘트니스 투시도">
+      <div class="card-body">
+        <div class="chip-wrap" style="margin-top:0;">
+          <span class="chip">휘트니스 · GX룸</span>
+          <span class="chip">실내골프연습장</span>
+          <span class="chip">사우나</span>
+          <span class="chip">클럽라운지</span>
+          <span class="chip">다목적라운지</span>
+          <span class="chip">북카페</span>
+          <span class="chip">키즈카페</span>
+          <span class="chip">다함께 돌봄센터</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: UNIT PLANS -->
+<section class="view" id="view-unit">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">UNIT INFORMATION</div>
+      <h2 class="sec-title">타입별 세대 평면도</h2>
+      <p class="sec-sub">도면을 터치하면 두 손가락으로 크게 확대할 수 있습니다</p>
+    </div>
+
+    <div class="unit-tabs">
+      <button class="unit-tab active" onclick="pickUnit('75', this)">75㎡</button>
+      <button class="unit-tab" onclick="pickUnit('84a', this)">84㎡A</button>
+      <button class="unit-tab" onclick="pickUnit('84b', this)">84㎡B</button>
+      <button class="unit-tab" onclick="pickUnit('84c', this)">84㎡C</button>
+      <button class="unit-tab" onclick="pickUnit('114', this)">114㎡</button>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="unit-meta">
+          <div class="unit-meta-item"><div class="unit-meta-k">타입</div><div class="unit-meta-v" id="uType">75㎡</div></div>
+          <div class="unit-meta-item"><div class="unit-meta-k">공급세대</div><div class="unit-meta-v" id="uCount">144세대</div></div>
+          <div class="unit-meta-item"><div class="unit-meta-k">단지별</div><div class="unit-meta-v" id="uStruct">1단지 79 · 2단지 65</div></div>
+        </div>
+        <div class="zoomable" onclick="openLightbox(curUnitImg, '트리븐 센텀 ' + curUnitTitle + ' 평면도')">
+          <img id="unitImg" src="assets/unit_75.jpg" alt="평면도">
+          <span class="zoom-hint">터치하여 두 손가락 확대</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: VISIT & LOCATION -->
+<section class="view" id="view-visit" style="padding-bottom: calc(90px + env(safe-area-inset-bottom));">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-eyebrow">LOCATION</div>
+      <h2 class="sec-title">현장 위치 안내</h2>
+      <p class="sec-sub">사전 방문예약 접수 시 모델하우스 주소를 문자로 보내드립니다</p>
+    </div>
+
+    <div class="card">
+      <div class="zoomable" onclick="openLightbox('assets/loc_1.png', '1단지·2단지 현장 위치 약도')">
+        <img src="assets/loc_1.png" alt="현장 위치 약도">
+        <span class="zoom-hint">크게 보기</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">단지 현장 위치</h3>
+        <p class="card-text">1단지: 부산 해운대구 반여동 1167-3 일원 / 2단지: 반여동 610-5 일원</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; font-size:11.5px; color:var(--muted); padding:10px 0 14px; line-height:1.7;">
+      시행수탁 : (주)하나자산신탁 · 시공 : 두산에너빌리티(주) · 시행위탁 : (주)정상시티파크
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Bottom CTA -->
+<button class="top-fab" id="topFab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">▲</button>
+<div class="bottom-bar">
+  <button class="bar-btn-sub" onclick="scrollToHomeForm()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>방문예약</span>
+  </button>
+  <a class="bar-btn-main" href="tel:1555-2064">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>전화상담</span>
+  </a>
+</div>
+
+<!-- Lightbox with Pinch-Zoom & Pan -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-bar">
+    <span class="lb-title" id="lbTitle">도면 확대</span>
+    <div class="lb-controls">
+      <button class="lb-btn" onclick="zoomBy(-0.4)">−</button>
+      <button class="lb-btn" onclick="zoomBy(0.4)">+</button>
+      <button class="lb-btn" onclick="resetZoom()">1:1</button>
+      <button class="lb-btn" onclick="closeLightbox()">닫기</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <img class="lb-img" id="lbImg" src="" alt="">
+  </div>
+</div>
+
+<script>
+// Hero smooth crossfade
+const heroSlides = document.querySelectorAll('.hero-bg');
+let heroIdx = 0;
+if (heroSlides.length > 1) {
+  setInterval(() => {
+    heroSlides[heroIdx].classList.remove('show');
+    heroIdx = (heroIdx + 1) % heroSlides.length;
+    heroSlides[heroIdx].classList.add('show');
+  }, 4000);
+}
+
+// Floating Top Button
+window.addEventListener('scroll', () => {
+  const fab = document.getElementById('topFab');
+  if (fab) fab.classList.toggle('show', window.scrollY > 360);
+}, { passive: true });
+
+// Page switching navigation (홈 = full scroll flow, others = dedicated page)
+function goView(id, scrollElId) {
+  const target = document.getElementById(id) || document.getElementById('view-' + id);
+  if (!target) return;
+  if (target.id === 'view-home') {
+    document.body.classList.add('mode-all');
+  } else {
+    document.body.classList.remove('mode-all');
+  }
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.cat-link').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === target.id);
+  });
+  const activeCat = document.querySelector('.cat-link.active');
+  if (activeCat) activeCat.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  if (scrollElId) {
+    setTimeout(() => {
+      const el = document.getElementById(scrollElId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+// Drawer
+function openDrawer() { document.getElementById('drawer').classList.add('open'); }
+function closeDrawer() { document.getElementById('drawer').classList.remove('open'); }
+function toggleGroup(btn) {
+  const grp = btn.parentElement;
+  const isOpen = grp.classList.toggle('expanded');
+  btn.querySelector('.menu-plus').textContent = isOpen ? '−' : '+';
+}
+function pickMenu(targetId) {
+  closeDrawer();
+  if (targetId === 'homeRsv') {
+    goView('view-home', 'homeRsv');
+  } else if (targetId === 'commSec') {
+    goView('view-complex', 'commSec');
+  } else {
+    goView(targetId);
+  }
+}
+
+// Popup disabled by request
+
+// Scroll to Home Form
+function scrollToHomeForm() {
+  goView('home');
+  setTimeout(() => {
+    const el = document.getElementById('homeRsv');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+}
+function submitHomeRsv(e) {
+  e.preventDefault();
+  const entry = {
+    name: document.getElementById('hrName').value.trim(),
+    phone: document.getElementById('hrPhone').value.trim(),
+    date: document.getElementById('hrDate').value,
+    time: document.getElementById('hrTime').value,
+    type: document.getElementById('hrType').value,
+    at: new Date().toISOString()
+  };
+  try { localStorage.setItem('rsv_' + Date.now(), JSON.stringify(entry)); } catch(err) {}
+  document.getElementById('hrDone').style.display = 'block';
+  document.getElementById('homeRsvForm').reset();
+}
+
+// Direct Reservation Form
+function submitReservation(e) {
+  e.preventDefault();
+  const entry = {
+    name: document.getElementById('rName').value.trim(),
+    phone: document.getElementById('rPhone').value.trim(),
+    date: document.getElementById('rDate').value,
+    time: document.getElementById('rTime').value,
+    type: document.getElementById('rType').value,
+    at: new Date().toISOString()
+  };
+  try {
+    const key = 'rsv_' + Date.now();
+    localStorage.setItem(key, JSON.stringify(entry));
+  } catch(err) {}
+  document.getElementById('rsvDone').style.display = 'block';
+  document.getElementById('rsvForm').reset();
+}
+
+// Unit Switcher
+const units = {
+  '75':  { type: '75㎡',  count: '144세대', struct: '1단지 79 · 2단지 65',   img: 'assets/unit_75.jpg',  vr: '' },
+  '84a': { type: '84㎡A', count: '818세대', struct: '1단지 433 · 2단지 385', img: 'assets/unit_84a.jpg', vr: 'https://www.trivn-doosan-centum.com/vr/T84A.html' },
+  '84b': { type: '84㎡B', count: '310세대', struct: '1단지 156 · 2단지 154', img: 'assets/unit_84b.jpg', vr: 'https://www.trivn-doosan-centum.com/vr/T84B.html' },
+  '84c': { type: '84㎡C', count: '52세대',  struct: '1단지 28 · 2단지 24',   img: 'assets/unit_84c.jpg', vr: '' },
+  '114': { type: '114㎡', count: '320세대', struct: '1단지 156 · 2단지 164', img: 'assets/unit_114.jpg', vr: 'https://www.trivn-doosan-centum.com/vr/T114.html' }
+};
+let curUnitImg = 'assets/unit_75.jpg';
+let curUnitTitle = '75㎡';
+function pickUnit(key, btn) {
+  const u = units[key];
+  curUnitImg = u.img; curUnitTitle = u.type;
+  document.getElementById('uType').textContent = u.type;
+  document.getElementById('uCount').textContent = u.count;
+  document.getElementById('uStruct').textContent = u.struct;
+  document.getElementById('unitImg').src = u.img;
+  document.querySelectorAll('.unit-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// Lightbox + Pinch Zoom
+let scale = 1, tx = 0, ty = 0;
+let startDist = 0, startScale = 1, dragX = 0, dragY = 0, dragging = false;
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const stage = document.getElementById('lbStage');
+
+function applyTransform() {
+  lbImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+}
+function openLightbox(src, title) {
+  document.getElementById('lbTitle').textContent = title || '이미지 확대';
+  lbImg.src = src;
+  scale = 1; tx = 0; ty = 0; applyTransform();
+  lb.classList.add('open');
+}
+function closeLightbox() { lb.classList.remove('open'); }
+function resetZoom() { scale = 1; tx = 0; ty = 0; applyTransform(); }
+function zoomBy(delta) {
+  scale = Math.min(5, Math.max(1, scale + delta));
+  if (scale === 1) { tx = 0; ty = 0; }
+  applyTransform();
+}
+
+stage.addEventListener('touchstart', e => {
+  if (e.touches.length === 2) {
+    dragging = false;
+    startDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    startScale = scale;
+  } else if (e.touches.length === 1 && scale > 1) {
+    dragging = true;
+    dragX = e.touches[0].clientX - tx;
+    dragY = e.touches[0].clientY - ty;
+  }
+}, { passive: true });
+
+stage.addEventListener('touchmove', e => {
+  if (e.touches.length === 2) {
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    scale = Math.min(5, Math.max(1, startScale * (d / startDist)));
+    applyTransform();
+  } else if (e.touches.length === 1 && dragging && scale > 1) {
+    tx = e.touches[0].clientX - dragX;
+    ty = e.touches[0].clientY - dragY;
+    applyTransform();
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
