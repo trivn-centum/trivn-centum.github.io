@@ -226,9 +226,8 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .hero-cta-row { display: flex; gap: 10px; }
 .btn-gold {
   flex: 1; text-align: center; padding: 14px 16px; border-radius: 6px;
-  background: linear-gradient(135deg, #D2AE6D 0%, #C8A262 100%);
-  color: #0B1B3D; font-weight: 800; font-size: 14.5px;
-  forced-color-adjust: none;
+  background: #0B1B3D; border: 1.5px solid #E8D5B2;
+  color: #E8D5B2; font-weight: 800; font-size: 14.5px;
 }
 .btn-outline {
   flex: 1; text-align: center; padding: 14px 16px; border-radius: 6px;
@@ -341,10 +340,9 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .bar-btn-sub {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
   height: 48px; padding: 0 12px; border-radius: 999px;
-  background: linear-gradient(135deg, #D2AE6D 0%, #C8A262 100%);
-  color: #0B1B3D; font-weight: 800; font-size: 14.5px;
-  white-space: nowrap; box-shadow: 0 6px 18px rgba(11,27,61,0.16);
-  forced-color-adjust: none;
+  background: #0B1B3D; border: 1.5px solid #C8A262;
+  color: #E8D5B2; font-weight: 800; font-size: 14.5px;
+  white-space: nowrap; box-shadow: 0 6px 18px rgba(11,27,61,0.18);
 }
 .bar-btn-main {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
@@ -376,13 +374,6 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 }
 .lb-img {
   max-width: 96%; max-height: 86vh; transform-origin: center center; transition: transform 0.05s linear;
-}
-@media (prefers-color-scheme: dark) {
-  .btn-gold, .bar-btn-sub {
-    background: #10244D !important;
-    color: #E8D5B2 !important;
-    border: 1.5px solid #C8A262 !important;
-  }
 }
 </style>
 </head>
