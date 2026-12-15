@@ -1030,6 +1030,33 @@ function scrollToHomeForm() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 80);
 }
+// 방문예약 접수 → 구글 폼(트리븐 센텀 방문예약 접수)으로 조용히 전송
+// 페이지를 벗어나지 않고, 방문자는 사이트 안에서 완료 안내를 본다.
+const GF_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdYAGNK08AEcV43cWa1AEvyn6D5Dt0EHTxVm2JH7y6Uf81R2Q/formResponse';
+const GF_ENTRY = {
+  name:  'entry.860577873',
+  phone: 'entry.1157676554',
+  date:  'entry.1841762978',
+  time:  'entry.46347356',
+  type:  'entry.1652282088'
+};
+function sendToGoogleForm(d) {
+  try {
+    const body = new URLSearchParams();
+    body.append(GF_ENTRY.name,  d.name  || '');
+    body.append(GF_ENTRY.phone, d.phone || '');
+    body.append(GF_ENTRY.date,  d.date  || '');
+    body.append(GF_ENTRY.time,  d.time  || '');
+    body.append(GF_ENTRY.type,  d.type  || '');
+    fetch(GF_FORM_ACTION, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: body.toString(),
+      keepalive: true
+    }).catch(function(){});
+  } catch (err) {}
+}
 function submitHomeRsv(e) {
   e.preventDefault();
   const entry = {
@@ -1041,6 +1068,7 @@ function submitHomeRsv(e) {
     at: new Date().toISOString()
   };
   try { localStorage.setItem('rsv_' + Date.now(), JSON.stringify(entry)); } catch(err) {}
+  sendToGoogleForm(entry);
   document.getElementById('hrDone').style.display = 'block';
   document.getElementById('homeRsvForm').reset();
 }
@@ -1048,20 +1076,24 @@ function submitHomeRsv(e) {
 // Direct Reservation Form
 function submitReservation(e) {
   e.preventDefault();
+  const val = function(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
   const entry = {
-    name: document.getElementById('rName').value.trim(),
-    phone: document.getElementById('rPhone').value.trim(),
-    date: document.getElementById('rDate').value,
-    time: document.getElementById('rTime').value,
-    type: document.getElementById('rType').value,
+    name: val('rName'),
+    phone: val('rPhone'),
+    date: val('rDate'),
+    time: val('rTime'),
+    type: val('rType'),
     at: new Date().toISOString()
   };
   try {
     const key = 'rsv_' + Date.now();
     localStorage.setItem(key, JSON.stringify(entry));
   } catch(err) {}
-  document.getElementById('rsvDone').style.display = 'block';
-  document.getElementById('rsvForm').reset();
+  sendToGoogleForm(entry);
+  const done = document.getElementById('rsvDone');
+  if (done) done.style.display = 'block';
+  const f = document.getElementById('rsvForm');
+  if (f) f.reset();
 }
 
 // Unit Switcher
