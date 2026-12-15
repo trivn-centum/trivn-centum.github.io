@@ -60,7 +60,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* Clean Text Category Bar */
 .catbar {
   position: fixed; top: 62px; left: 0; right: 0; z-index: 59;
-  background: #fff;
+  background: #fff; background-image: linear-gradient(#ffffff, #ffffff);
   border-bottom: 1px solid var(--line);
   display: flex; align-items: center; gap: 18px;
   padding: 0 16px; height: 40px;
@@ -225,7 +225,9 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .hero-cta-row { display: flex; gap: 10px; }
 .btn-gold {
   flex: 1; text-align: center; padding: 14px 16px; border-radius: 6px;
-  background: var(--gold); color: #0B1B3D; font-weight: 800; font-size: 14.5px;
+  background: linear-gradient(135deg, #D2AE6D 0%, #C8A262 100%);
+  color: #0B1B3D; font-weight: 800; font-size: 14.5px;
+  forced-color-adjust: none;
 }
 .btn-outline {
   flex: 1; text-align: center; padding: 14px 16px; border-radius: 6px;
@@ -338,8 +340,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .bar-btn-sub {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
   height: 48px; padding: 0 12px; border-radius: 999px;
-  background: var(--gold); color: #0B1B3D; font-weight: 800; font-size: 14.5px;
+  background: linear-gradient(135deg, #D2AE6D 0%, #C8A262 100%);
+  color: #0B1B3D; font-weight: 800; font-size: 14.5px;
   white-space: nowrap; box-shadow: 0 6px 18px rgba(11,27,61,0.16);
+  forced-color-adjust: none;
 }
 .bar-btn-main {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
