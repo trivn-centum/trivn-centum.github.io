@@ -1073,6 +1073,26 @@ function sendToGoogleForm(d) {
     }).catch(function(){});
   } catch (err) {}
 }
+// 같은 접수를 카톡 시트(Google Apps Script)로도 조용히 전송 — 구글 폼과 병행
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwf96kNGHBARKfuiOxViKJ1CTcZ90ovN11SI0FpJuG3C7-ePvHYEj2ZM-4iNl5d9pd8mw/exec';
+function sendToAppsScript(d) {
+  try {
+    const body = new URLSearchParams();
+    body.append('name',  d.name  || '');
+    body.append('phone', d.phone || '');
+    body.append('date',  d.date  || '');
+    body.append('time',  d.time  || '');
+    body.append('type',  d.type  || '');
+    body.append('page',  'trivn-centum.github.io');
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: body.toString(),
+      keepalive: true
+    }).catch(function(){});
+  } catch (err) {}
+}
 function submitHomeRsv(e) {
   e.preventDefault();
   const entry = {
@@ -1085,6 +1105,7 @@ function submitHomeRsv(e) {
   };
   try { localStorage.setItem('rsv_' + Date.now(), JSON.stringify(entry)); } catch(err) {}
   sendToGoogleForm(entry);
+  sendToAppsScript(entry);
   document.getElementById('hrDone').style.display = 'block';
   document.getElementById('homeRsvForm').reset();
 }
