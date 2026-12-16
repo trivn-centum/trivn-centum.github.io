@@ -1079,7 +1079,7 @@ function sendToAppsScript(d) {
   try {
     const body = new URLSearchParams();
     body.append('name',  d.name  || '');
-    body.append('phone', d.phone || '');
+    body.append('phone', normPhone(d.phone));
     body.append('date',  d.date  || '');
     body.append('time',  d.time  || '');
     body.append('type',  d.type  || '');
@@ -1092,6 +1092,14 @@ function sendToAppsScript(d) {
       keepalive: true
     }).catch(function(){});
   } catch (err) {}
+}
+// 전화번호는 하이픈 형식으로 보냅니다(시트가 숫자로 바꿔 앞 0을 잃지 않도록)
+function normPhone(p) {
+  const raw = String(p || '').trim();
+  const d = raw.replace(/[^0-9]/g, '');
+  if (d.length === 11) return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+  if (d.length === 10) return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
+  return raw;
 }
 function submitHomeRsv(e) {
   e.preventDefault();
