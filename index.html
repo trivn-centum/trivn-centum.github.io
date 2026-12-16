@@ -525,7 +525,11 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     <div style="max-width:680px; margin:0 auto;">
       <div class="sec-eyebrow">VISIT RESERVATION</div>
       <h2 class="sec-title" style="margin-bottom:4px;">방문 상담 예약</h2>
-      <p class="sec-sub" style="margin-bottom:18px;">일정을 남겨주시면 확인 후 모델하우스 주소를 문자로 보내드립니다.</p>
+      <p class="sec-sub" style="margin-bottom:14px;">일정을 남겨주시면 확인 후 모델하우스 주소를 문자로 보내드립니다.</p>
+      <div class="zoomable" onclick="openLightbox('assets/modelhouse_living.jpg', '실제 모델하우스 거실 전경')" style="margin-bottom:16px; border-radius:12px; overflow:hidden; border:1px solid var(--line); position:relative;">
+        <img src="assets/modelhouse_living.jpg" alt="실제 모델하우스 거실 전경" style="width:100%; display:block; aspect-ratio:1200/809; object-fit:cover;">
+        <div style="position:absolute; left:10px; bottom:10px; background:rgba(11,27,61,0.78); color:#fff; font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px;">실제 모델하우스 내부 · 방문예약 후 관람</div>
+      </div>
       <form id="homeRsvForm" onsubmit="submitHomeRsv(event)" style="display:flex; flex-direction:column; gap:11px;">
         <input id="hrName" type="text" required placeholder="성함 *" style="width:100%; padding:13px 14px; border:1px solid #D8DEE9; border-radius:8px; font-size:14.5px; font-family:inherit; background:#FAFBFD;">
         <input id="hrPhone" type="tel" required placeholder="휴대폰 번호 * (010-0000-0000)" style="width:100%; padding:13px 14px; border:1px solid #D8DEE9; border-radius:8px; font-size:14.5px; font-family:inherit; background:#FAFBFD;">
