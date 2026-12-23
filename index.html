@@ -1673,64 +1673,6 @@ stage.addEventListener('touchmove', e => {
     applyTransform();
   }
 }, { passive: true });
-
-// 좌우 스와이프 카테고리 전환 (오작동 방지: 가장자리·탭바·입력칸·확대화면·대각선 제외)
-(function setupCategorySwipe() {
-  const order = Array.from(document.querySelectorAll('.cat-link[data-view]')).map(b => b.dataset.view);
-  if (order.length < 2) return;
-  let sx = 0, sy = 0, st = 0, valid = false, multi = false;
-  const IGNORE_SEL = '.catbar, .unit-tabs, input, select, textarea, video, iframe, #drawer, #lightbox, .bottom-bar';
-
-  function hasHorizScroll(el) {
-    let cur = el;
-    while (cur && cur !== document.body) {
-      const style = window.getComputedStyle(cur);
-      if ((style.overflowX === 'auto' || style.overflowX === 'scroll') && cur.scrollWidth > cur.clientWidth + 4) {
-        return true;
-      }
-      cur = cur.parentElement;
-    }
-    return false;
-  }
-
-  document.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) { multi = true; valid = false; return; }
-    multi = false;
-    if (window.visualViewport && window.visualViewport.scale > 1.05) { valid = false; return; }
-    if (document.getElementById('drawer')?.classList.contains('open')) { valid = false; return; }
-    if (lb?.classList.contains('open')) { valid = false; return; }
-    const t = e.touches[0];
-    const edge = 24;
-    if (t.clientX <= edge || t.clientX >= window.innerWidth - edge) { valid = false; return; }
-    if (e.target && e.target.closest && e.target.closest(IGNORE_SEL)) { valid = false; return; }
-    if (hasHorizScroll(e.target)) { valid = false; return; }
-    sx = t.clientX; sy = t.clientY; st = Date.now(); valid = true;
-  }, { passive: true });
-
-  document.addEventListener('touchmove', e => {
-    if (e.touches.length > 1) { multi = true; valid = false; }
-  }, { passive: true });
-
-  document.addEventListener('touchend', e => {
-    if (!valid || multi || !e.changedTouches || !e.changedTouches.length) { valid = false; return; }
-    valid = false;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - sx;
-    const dy = t.clientY - sy;
-    const dt = Date.now() - st;
-    if (dt > 500) return;
-    if (Math.abs(dx) < 70 || Math.abs(dy) > 60 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
-
-    const activeBtn = document.querySelector('.cat-link.active[data-view]');
-    const curId = activeBtn ? activeBtn.dataset.view : order[0];
-    const idx = order.indexOf(curId);
-    if (idx === -1) return;
-
-    const nextIdx = dx < 0 ? idx + 1 : idx - 1;
-    if (nextIdx < 0 || nextIdx >= order.length) return;
-    goView(order[nextIdx]);
-  }, { passive: true });
-})();
 </script>
 </body>
 </html>
