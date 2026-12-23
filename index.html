@@ -551,6 +551,17 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .consent-notice .cn-note { margin: 4px 0 0; color: var(--muted); }
 .consent-notice .cn-p { margin: 0; }
 
+/* Bottom Reservation Section + Business Footer */
+#view-reserve { scroll-margin-top: 102px; }
+#view-reserve.view:last-of-type { padding-bottom: 20px; }
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  padding: 18px 16px calc(102px + env(safe-area-inset-bottom));
+  text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.7;
+}
+body:not(.mode-all) .site-footer { display: none; }
+
 /* Official CF Video Card */
 .cf-card {
   background: var(--card); border-radius: 16px; overflow: hidden;
@@ -613,7 +624,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
   <button class="cat-link" data-view="view-complex" onclick="goView('view-complex')">단지·커뮤니티</button>
   <button class="cat-link" data-view="view-unit" onclick="goView('view-unit')">평면도</button>
   <button class="cat-link" data-view="view-visit" onclick="goView('view-visit')">현장위치</button>
-  <button class="cat-link" onclick="pickMenu('homeRsv')" style="color:var(--blue);">방문예약</button>
+  <button class="cat-link" data-view="view-reserve" onclick="goReserve()">방문예약</button>
 </nav>
 
 <!-- Fullscreen Navy Menu Drawer -->
@@ -1199,7 +1210,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 </section>
 
 <!-- VIEW: VISIT & LOCATION -->
-<section class="view" id="view-visit" style="padding-bottom: calc(90px + env(safe-area-inset-bottom));">
+<section class="view" id="view-visit">
   <div class="container">
     <div class="sec-head">
       <div class="sec-eyebrow">LOCATION</div>
@@ -1215,12 +1226,116 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
       </div>
     </div>
 
-    <div style="text-align:center; font-size:11.5px; color:var(--muted); padding:10px 0 14px; line-height:1.7;">
-      시행수탁 : (주)하나자산신탁 · 시공 : 두산에너빌리티(주) · 시행위탁 : (주)정상시티파크<br>
-      문의 : 김민수 · 1555-2064
+  </div>
+</section>
+
+<!-- VIEW: RESERVE (맨 하단 방문예약 폼) -->
+<section class="view" id="view-reserve">
+  <div style="background:#fff; padding:30px 18px 10px;">
+    <div style="max-width:680px; margin:0 auto;">
+      <div class="sec-eyebrow">VISIT RESERVATION</div>
+      <h2 class="sec-title" style="margin-bottom:4px;">방문 상담 예약</h2>
+      <p class="sec-sub" style="margin-bottom:14px;">일정을 남겨주시면 확인 후 모델하우스 주소를 문자로 보내드립니다.</p>
+      <form id="brRsvForm" onsubmit="submitBottomRsv(event)" style="display:flex; flex-direction:column; gap:11px;">
+        <input id="brName" type="text" required placeholder="성함 *" style="width:100%; padding:13px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14.5px; font-family:inherit; background:#F5F7FB;">
+        <input id="brPhone" type="tel" required placeholder="휴대폰 번호 * (010-0000-0000)" style="width:100%; padding:13px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14.5px; font-family:inherit; background:#F5F7FB;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin:0 0 4px 2px;">방문 희망일</label>
+            <input id="brDate" type="text" required placeholder="방문 희망일 *" onfocus="this.type='date'; if(this.showPicker) try{this.showPicker();}catch(e){}" onblur="if(!this.value)this.type='text'" style="width:100%; padding:12px 11px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px; font-family:inherit; background:#F5F7FB;">
+          </div>
+          <div>
+            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin:0 0 4px 2px;">희망 시간</label>
+            <select id="brTime" required style="width:100%; padding:12px 11px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px; font-family:inherit; background:#F5F7FB;">
+            <option value="">희망 시간 선택</option>
+            <option value="오전 10:00">오전 10:00</option>
+            <option value="오전 10:30">오전 10:30</option>
+            <option value="오전 11:00">오전 11:00</option>
+            <option value="오전 11:30">오전 11:30</option>
+            <option value="오후 12:00">오후 12:00</option>
+            <option value="오후 12:30">오후 12:30</option>
+            <option value="오후 1:00">오후 1:00</option>
+            <option value="오후 1:30">오후 1:30</option>
+            <option value="오후 2:00">오후 2:00</option>
+            <option value="오후 2:30">오후 2:30</option>
+            <option value="오후 3:00">오후 3:00</option>
+            <option value="오후 3:30">오후 3:30</option>
+            <option value="오후 4:00">오후 4:00</option>
+            <option value="오후 4:30">오후 4:30</option>
+            <option value="오후 5:00">오후 5:00</option>
+            <option value="오후 5:30">오후 5:30</option>
+          </select>
+          </div>
+        </div>
+        <select id="brType" style="width:100%; padding:13px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px; font-family:inherit; background:#F5F7FB;">
+          <option value="84㎡A">관심 타입 · 84㎡A</option>
+          <option value="84㎡B">관심 타입 · 84㎡B</option>
+          <option value="84㎡C">관심 타입 · 84㎡C</option>
+          <option value="75㎡">관심 타입 · 75㎡</option>
+          <option value="114㎡">관심 타입 · 114㎡</option>
+          <option value="상담 후 결정">상담 후 결정</option>
+        </select>
+        <div class="consent-row">
+          <label class="consent-label">
+            <input id="brConsent" type="checkbox" required>
+            <span>[필수] 방문예약 안내를 위한 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+          <button type="button" id="brConsentMoreBtn" class="consent-more" aria-expanded="false" aria-controls="brConsentNotice" onclick="toggleConsentNotice('brConsentNotice','brConsentMoreBtn')">[내용 보기]</button>
+        </div>
+        <div id="brConsentNotice" class="consent-notice" hidden>
+          <p class="cn-intro">고객님께서 요청하신 본 프로젝트 상담 및 분양정보 안내를 위해
+            필요한 최소한의 개인정보를 수집·이용합니다. 당사는 「개인정보보호법」을 준수하며, 아래 내용을 충분히 읽어 보신 후 동의하여 주시기 바랍니다.</p>
+          <div class="cn-h">■ 개인정보 수집 및 이용 주체</div>
+          <ul>
+            <li>(주)하나자산신탁 - 시행수탁사</li>
+            <li>두산에너빌리티(주) - 시공사</li>
+            <li>(주)정상시티파크 - 시행위탁사</li>
+            <li>(주)와이지컴퍼니 - 분양대행사</li>
+          </ul>
+          <div class="cn-h">■ 수집 및 이용 항목</div>
+          <ul>
+            <li>성명, 연락처(휴대전화번호)</li>
+          </ul>
+          <div class="cn-h">■ 수집 및 이용 목적</div>
+          <ul>
+            <li>관심고객 등록 확인 및 고객님 문의에 대한 상담·응대</li>
+            <li>고객님이 요청하신 본 프로젝트 분양정보(입주자 모집공고, 청약·계약 일정 등) 안내</li>
+            <li>견본주택 방문 및 상담 예약 처리</li>
+          </ul>
+          <p class="cn-note">※ 이벤트·혜택 안내 등 홍보 목적의 연락은 아래 [선택] 동의를 하신 경우에만 진행합니다.</p>
+          <div class="cn-h">■ 보유 및 이용 기간</div>
+          <ul>
+            <li>본 프로젝트 분양 계약 완료 시 또는 수집일로부터 3년 중 빠른 날까지</li>
+            <li>동의 철회 또는 처리정지 요청 시 지체 없이 파기</li>
+          </ul>
+          <div class="cn-h">■ 개인정보 처리업무 위탁</div>
+          <ul>
+            <li>더블유랩(주) : 관심고객 등록 시스템 및 상담 데이터베이스 운영</li>
+          </ul>
+          <div class="cn-h">■ 동의를 거부할 권리 및 불이익</div>
+          <p class="cn-p">고객님은 동의를 거부할 권리가 있습니다. 다만 필수 항목으로, 동의하지 않으시면 상담 및 분양정보 안내를 받으실 수 없습니다.</p>
+        </div>
+        <label class="consent-label" style="padding:6px 0 2px;">
+          <input id="brConsentOpt" type="checkbox">
+          <span>[선택] 이벤트·혜택 안내 등 홍보 목적의 연락 및 개인정보 이용에 동의합니다.</span>
+        </label>
+        <button type="submit" style="width:100%; padding:15px; border-radius:8px; background:linear-gradient(135deg, #0B286E 0%, #04184D 60%, #031238 100%); color:#fff; font-size:15px; font-weight:800; margin-top:2px; box-shadow:0 8px 20px rgba(4,24,77,0.28);">방문 상담 예약하기</button>
+      </form>
+      <div id="brDone" style="display:none; margin-top:14px; padding:14px; border-radius:8px; background:#EEF2F8; color:#04184D; font-size:13.5px; font-weight:700; text-align:center;">
+        방문예약 접수가 완료되었습니다. 확인 후 모델하우스 주소를 문자로 보내드리겠습니다.
+      </div>
+      <p style="margin:12px 0 0; font-size:12.5px; color:var(--blue); font-weight:600; text-align:center;">
+        ※ 사전 방문예약 접수 시 모델하우스 주소를 문자로 보내드립니다.
+      </p>
     </div>
   </div>
 </section>
+
+<!-- Business Info Footer -->
+<footer class="site-footer">
+  시행수탁 : (주)하나자산신탁 · 시공 : 두산에너빌리티(주) · 시행위탁 : (주)정상시티파크<br>
+  문의 : 김민수 · 1555-2064
+</footer>
 
 <!-- Sticky Bottom CTA -->
 <button class="top-fab" id="topFab" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">▲</button>
@@ -1299,6 +1414,21 @@ function goView(id, scrollElId) {
   if (target.id === 'view-home' && !scrollElId) runScrollSpy();
 }
 
+// 하단 방문예약 섹션으로 이동 (홈 전체 스크롤 흐름 유지 + 방문예약 탭 활성화)
+function goReserve() {
+  const target = document.getElementById('view-reserve');
+  if (!target) return;
+  lockSpy(900);
+  document.body.classList.add('mode-all');
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-home'));
+  document.querySelectorAll('.cat-link').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === 'view-reserve');
+  });
+  const activeCat = document.querySelector('.cat-link.active');
+  if (activeCat) activeCat.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 // Scroll-spy for the top category bar (home full-scroll flow)
 function runScrollSpy() {
   if (!document.body.classList.contains('mode-all')) return;
@@ -1310,7 +1440,10 @@ function runScrollSpy() {
   for (const s of secs) {
     if (s.getBoundingClientRect().top <= offset) current = s;
   }
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 12) current = secs[secs.length - 1];
+  // 맨 하단 예약 섹션은 짧아서 화면 맨 끝까지 내려야만 top이 offset을 지나므로,
+  // 섹션 상단이 화면 중간선 아래로 들어오면 방문예약 탭을 활성화한다.
+  const lastSec = secs[secs.length - 1];
+  if (lastSec.getBoundingClientRect().top <= Math.max(offset, window.innerHeight * 0.5) || window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 12) current = lastSec;
   const btn = document.querySelector('.cat-link[data-view="' + current.id + '"]');
   if (!btn || btn.classList.contains('active')) return;
   document.querySelectorAll('.cat-link[data-view]').forEach(b => b.classList.toggle('active', b === btn));
@@ -1347,9 +1480,9 @@ function pickMenu(targetId) {
 // Popup disabled by request
 
 // 개인정보 동의 안내 펼치기/접기
-function toggleConsentNotice() {
-  const box = document.getElementById('consentNotice');
-  const btn = document.getElementById('consentMoreBtn');
+function toggleConsentNotice(noticeId, btnId) {
+  const box = document.getElementById(noticeId || 'consentNotice');
+  const btn = document.getElementById(btnId || 'consentMoreBtn');
   if (!box || !btn) return;
   if (box.hasAttribute('hidden')) {
     box.removeAttribute('hidden');
@@ -1426,20 +1559,27 @@ function normPhone(p) {
   return raw;
 }
 function submitHomeRsv(e) {
+  submitRsvForm(e, { form: 'homeRsvForm', name: 'hrName', phone: 'hrPhone', date: 'hrDate', time: 'hrTime', type: 'hrType', done: 'hrDone' });
+}
+function submitBottomRsv(e) {
+  submitRsvForm(e, { form: 'brRsvForm', name: 'brName', phone: 'brPhone', date: 'brDate', time: 'brTime', type: 'brType', done: 'brDone' });
+}
+function submitRsvForm(e, ids) {
   e.preventDefault();
+  const get = function(id) { return document.getElementById(id); };
   const entry = {
-    name: document.getElementById('hrName').value.trim(),
-    phone: document.getElementById('hrPhone').value.trim(),
-    date: document.getElementById('hrDate').value,
-    time: document.getElementById('hrTime').value,
-    type: document.getElementById('hrType').value,
+    name: get(ids.name).value.trim(),
+    phone: get(ids.phone).value.trim(),
+    date: get(ids.date).value,
+    time: get(ids.time).value,
+    type: get(ids.type).value,
     at: new Date().toISOString()
   };
   try { localStorage.setItem('rsv_' + Date.now(), JSON.stringify(entry)); } catch(err) {}
   sendToGoogleForm(entry);
   sendToAppsScript(entry);
-  document.getElementById('hrDone').style.display = 'block';
-  document.getElementById('homeRsvForm').reset();
+  get(ids.done).style.display = 'block';
+  get(ids.form).reset();
 }
 
 // Direct Reservation Form
