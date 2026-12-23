@@ -404,16 +404,6 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .comm-wide-img { width: 100%; max-width: 430px; margin: 0 auto; }
 .map-img { width: 100%; max-width: 536px; margin: 0 auto; }
 
-/* Map App Links */
-.map-links { display: flex; gap: 8px; margin-top: 13px; }
-.map-btn {
-  flex: 1; display: flex; align-items: center; justify-content: center;
-  padding: 11px 8px; border-radius: 10px;
-  font-size: 13px; font-weight: 800; letter-spacing: -0.01em; text-align: center;
-}
-.map-btn-kakao { background: #FEE500; color: #191919; }
-.map-btn-naver { background: #03C75A; color: #FFFFFF; }
-
 /* Complex Summary: single labeled aerial + two info cards */
 .complex-cap { padding: 11px 14px; text-align: center; }
 .complex-cap .card-text { font-weight: 600; word-break: keep-all; }
@@ -1086,7 +1076,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="card">
-      <img src="assets/complex_aerial.jpg" alt="1·2단지 · 명장예술공원 · 수영강 · 센텀2지구 위치 조감도 (CG)" loading="lazy" decoding="async">
+      <div class="zoomable" onclick="openLightbox('assets/complex_aerial.jpg', '1·2단지 · 명장예술공원 · 수영강 · 센텀2지구 위치 조감도 (CG)')">
+        <img src="assets/complex_aerial.jpg" alt="1·2단지 · 명장예술공원 · 수영강 · 센텀2지구 위치 조감도 (CG)" loading="lazy" decoding="async">
+        <span class="zoom-hint">터치하여 크게 보기</span>
+      </div>
       <div class="card-body complex-cap">
         <p class="card-text">1·2단지 · 명장예술공원 · 수영강 · 센텀2지구 위치 조감도 (CG)</p>
       </div>
@@ -1186,10 +1179,6 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
       <div class="card-body">
         <h3 class="card-title">단지 현장 위치</h3>
         <p class="card-text">1단지: 부산 해운대구 반여동 1167-3 일원 / 2단지: 반여동 610-5 일원</p>
-        <div class="map-links">
-          <a class="map-btn map-btn-kakao" href="https://map.kakao.com/link/search/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EB%B0%98%EC%97%AC%EB%8F%99%201167-3" target="_blank" rel="noopener">카카오맵 길찾기</a>
-          <a class="map-btn map-btn-naver" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EB%B0%98%EC%97%AC%EB%8F%99%201167-3" target="_blank" rel="noopener">네이버지도 길찾기</a>
-        </div>
       </div>
     </div>
 
