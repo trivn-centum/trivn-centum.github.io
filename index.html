@@ -10,24 +10,26 @@
 <link rel="icon" type="image/png" href="https://trivn-centum.github.io/assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="트리븐 센텀 | 방문예약 안내">
-<meta property="og:description" content="공원의 가치와 센텀의 미래를 잇는 곳 · 입주시까지 1,000만원 · 사전 방문예약 접수 중">
+<meta property="og:description" content="공원의 가치와 센텀의 미래를 잇는 곳 · 1차 계약금 300만원 · 사전 방문예약 접수 중">
 <meta property="og:image" content="https://trivn-centum.github.io/assets/og-share.jpg?v=6">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="420">
 <style>
 :root {
   color-scheme: only light;
-  --navy: #0B1B3D;
-  --navy-deep: #07122B;
-  --navy-menu: #0B1B3D;
-  --blue: #1C4BB8;
-  --gold: #C8A262;
-  --gold-light: #E8D5B2;
-  --bg: #F6F7FA;
+  --navy: #0E2A57;
+  --navy-deep: #08326E;
+  --navy-menu: #0B4FAE;
+  --blue: #0B63CE;
+  --blue-bright: #2563EB;
+  --sky: #38BDF8;
+  --gold: #0B63CE;
+  --gold-light: #CDE6FF;
+  --bg: #F4F8FD;
   --card: #FFFFFF;
-  --text: #161B26;
-  --muted: #5E687B;
-  --line: #E3E7F0;
+  --text: #16233A;
+  --muted: #5B6B82;
+  --line: #DCE8F7;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -46,24 +48,25 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .topbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 60;
   height: 62px;
-  background: rgba(11, 27, 61, 0.98);
-  backdrop-filter: blur(10px);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px) saturate(150%);
+  color: var(--blue);
   padding: 0 18px;
   display: flex; align-items: center; justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid #DCE8F7;
+  box-shadow: 0 6px 20px rgba(11, 99, 206, 0.07);
 }
 .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .brand-logo { height: 34px; width: auto; }
-.brand-sub { font-size: 11px; color: var(--gold-light); letter-spacing: 0.1em; font-weight: 600; }
+.brand-sub { font-size: 11px; color: var(--blue); letter-spacing: 0.1em; font-weight: 600; }
 .top-actions { display: flex; align-items: center; gap: 8px; }
 .icon-btn {
   width: 36px; height: 36px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  color: #fff; background: transparent;
+  color: var(--blue); background: #EEF5FE;
   transition: background 0.15s;
 }
-.icon-btn:active { background: rgba(255,255,255,0.14); }
+.icon-btn:active { background: #DCEAFD; }
 
 /* Clean Text Category Bar */
 .catbar {
@@ -84,12 +87,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   border-top: 2px solid transparent;
   border-bottom: 2px solid transparent;
 }
-.cat-link.active { color: var(--navy); border-bottom-color: var(--blue); }
+.cat-link.active { color: var(--blue); border-bottom-color: var(--blue); }
 
 /* Fullscreen Navy Menu Drawer (58742 style) */
 .drawer {
   position: fixed; inset: 0; z-index: 100;
-  background: var(--navy-menu);
+  background: linear-gradient(165deg, #073A86 0%, #0B56B8 55%, #1577DE 100%);
   color: #fff;
   display: none; flex-direction: column;
   overflow-y: auto;
@@ -120,7 +123,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 16px; color: rgba(255,255,255,0.82);
   padding: 4px 0; text-align: left;
 }
-.menu-link.active-link { color: var(--gold-light); font-weight: 700; }
+.menu-link.active-link { color: #FFFFFF; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #7CC8FF; }
 .drawer-foot {
   margin-top: auto; padding-top: 28px; text-align: center;
 }
@@ -130,7 +133,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* Popup Modal (58726 style) */
 .popup-backdrop {
   position: fixed; inset: 0; z-index: 110;
-  background: rgba(5, 10, 24, 0.72);
+  background: rgba(8, 38, 92, 0.62);
   backdrop-filter: blur(4px);
   display: none; flex-direction: column; align-items: center; justify-content: center;
   padding: 20px 16px;
@@ -171,13 +174,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .popup-btn-close {
   padding: 10px 24px; border-radius: 999px;
-  background: var(--navy-menu); color: #fff;
+  background: var(--blue); color: #fff;
   font-size: 13px; font-weight: 700;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
 }
 
 /* Views (홈=전체 스크롤, 개별 탭=해당 페이지만 전환) */
-.view { display: none; padding-bottom: 32px; }
+.view { display: none; padding-bottom: 32px; background: var(--bg); }
+.view:nth-of-type(even) { background: #FFFFFF; }
+.view + .view { border-top: 1px solid #E3EDFA; }
 .view:last-of-type { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 body.mode-all .view { display: block; }
 body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
@@ -188,60 +193,66 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .top-fab {
   position: fixed; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 54;
   width: 38px; height: 38px; border-radius: 50%;
-  background: rgba(11, 27, 61, 0.84); color: #fff;
+  background: rgba(11, 99, 206, 0.92); color: #fff;
   display: none; align-items: center; justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  box-shadow: 0 6px 16px rgba(11,99,206,0.32);
   font-size: 13px; font-weight: 800;
 }
 .top-fab.show { display: flex; }
 
 /* Restored Architectural Hero */
 .hero {
-  position: relative; min-height: 440px;
-  background: var(--navy-deep); color: #fff;
+  position: relative; min-height: 470px;
+  background: #0B4EA8; color: #fff;
   overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-end;
-  padding: 48px 22px 36px;
+  padding: 52px 22px 36px;
 }
 .hero-bg {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; opacity: 0;
   transition: opacity 1.3s ease-in-out;
+  filter: saturate(1.08) brightness(1.06);
 }
-.hero-bg.show { opacity: 0.6; }
+.hero-bg.show { opacity: 1; }
 .hero-grad {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(7,18,43,0.3) 0%, rgba(7,18,43,0.72) 58%, rgba(7,18,43,0.96) 100%);
+  background: linear-gradient(180deg, rgba(8,54,124,0) 0%, rgba(8,54,124,0.03) 24%, rgba(8,52,120,0.24) 42%, rgba(8,52,120,0.62) 60%, rgba(7,48,112,0.82) 80%, rgba(6,42,100,0.9) 100%);
 }
 .hero-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; width: 100%; }
 .hero-eyebrow {
-  font-size: 11.5px; letter-spacing: 0.16em; color: var(--gold-light);
-  font-weight: 700; margin-bottom: 10px;
+  font-size: 11.5px; letter-spacing: 0.16em; color: #BFE2FF;
+  font-weight: 700; margin-bottom: 10px; text-shadow: 0 1px 8px rgba(5,32,78,0.55);
 }
 .hero-title {
   font-size: 30px; font-weight: 800; line-height: 1.26; letter-spacing: -0.025em;
-  margin: 0 0 12px;
+  margin: 0 0 12px; text-shadow: 0 2px 16px rgba(5,31,78,0.6), 0 1px 3px rgba(5,31,78,0.35);
 }
 .hero-desc {
-  font-size: 14.5px; color: rgba(255,255,255,0.86); margin: 0 0 22px; font-weight: 500;
+  font-size: 14.5px; color: rgba(255,255,255,0.95); margin: 0 0 22px; font-weight: 500;
+  text-shadow: 0 1px 10px rgba(5,31,78,0.6);
 }
 .hero-offer {
-  display: inline-block; padding: 8px 14px;
-  border-left: 2px solid var(--gold);
-  background: rgba(255,255,255,0.08);
+  display: inline-block; padding: 8px 15px;
+  border-left: 3px solid #7CC8FF;
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(6px);
+  border-radius: 0 8px 8px 0;
   font-size: 13.5px; font-weight: 700; color: #fff;
   margin-bottom: 20px;
 }
 .hero-cta-row { display: flex; gap: 10px; }
 .btn-gold {
-  flex: 1; text-align: center; padding: 14px 16px; border-radius: 6px;
-  background: var(--gold); color: #0B1B3D; font-weight: 800; font-size: 14.5px;
+  flex: 1; text-align: center; padding: 14px 16px; border-radius: 10px;
+  background: #FFFFFF; color: #0B4FC0; font-weight: 800; font-size: 14.5px;
+  box-shadow: 0 8px 22px rgba(4,28,74,0.28);
   color-scheme: only light;
 }
 .btn-outline {
-  flex: 1; text-align: center; padding: 14px 16px; border-radius: 6px;
-  background: #0B1B3D; color: #fff;
-  border: 1.5px solid rgba(255,255,255,0.55); font-weight: 800; font-size: 14.5px;
+  flex: 1; text-align: center; padding: 14px 16px; border-radius: 10px;
+  background: rgba(255,255,255,0.14); color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.82); font-weight: 800; font-size: 14.5px;
+  backdrop-filter: blur(6px);
 }
 
 /* Section & Cards */
@@ -253,7 +264,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .card {
   background: var(--card); border-radius: 14px; overflow: hidden;
   border: 1px solid var(--line); margin-bottom: 14px;
-  box-shadow: 0 3px 12px rgba(11,27,61,0.04);
+  box-shadow: 0 6px 20px rgba(11,99,206,0.07);
 }
 .card-body { padding: 16px; }
 .card-title { font-size: 16.5px; font-weight: 800; margin: 0 0 6px; }
@@ -261,7 +272,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .zoomable { cursor: zoom-in; position: relative; }
 .zoom-hint {
   position: absolute; right: 10px; bottom: 10px;
-  background: rgba(7,18,43,0.72); color: #fff;
+  background: rgba(11,99,206,0.86); color: #fff;
   font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
 }
 
@@ -285,7 +296,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .prem-banner img { width: 100%; height: 100%; object-fit: cover; }
 .prem-banner-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(7,18,43,0.1) 0%, rgba(7,18,43,0.82) 100%);
+  background: linear-gradient(180deg, rgba(8,46,110,0.04) 0%, rgba(8,46,110,0.80) 100%);
   padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
 }
 .prem-num { font-size: 11px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.1em; }
@@ -311,7 +322,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 
 .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 .chip {
-  background: #EEF2FA; color: var(--navy);
+  background: #E8F1FC; color: #0B4EA2;
   font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
 }
 
@@ -321,10 +332,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
   flex: 0 0 auto; padding: 9px 14px; border-radius: 10px;
   background: #fff; border: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--muted);
 }
-.unit-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.unit-tab.active { background: linear-gradient(135deg, #2563EB, #0B63CE); color: #fff; border-color: var(--blue); }
 .unit-meta {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-  padding: 12px; background: #F5F7FB; border-radius: 10px; margin-bottom: 12px;
+  padding: 12px; background: #F1F6FD; border-radius: 10px; margin-bottom: 12px;
 }
 .unit-meta-item { text-align: center; }
 .unit-meta-k { font-size: 11px; color: var(--muted); }
@@ -342,22 +353,23 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 /* Sticky Bottom Bar (pill style like reference) */
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-  background: linear-gradient(180deg, rgba(246,247,250,0) 0%, rgba(246,247,250,0.92) 35%, rgba(246,247,250,0.98) 100%);
+  background: linear-gradient(180deg, rgba(244,248,253,0) 0%, rgba(244,248,253,0.92) 35%, rgba(244,248,253,0.99) 100%);
   padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
   display: flex; gap: 10px;
 }
 .bar-btn-sub {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
   height: 48px; padding: 0 12px; border-radius: 999px;
-  background: var(--gold); color: #0B1B3D; font-weight: 800; font-size: 14.5px;
-  white-space: nowrap; box-shadow: 0 6px 18px rgba(11,27,61,0.16);
+  background: #FFFFFF; color: var(--blue); font-weight: 800; font-size: 14.5px;
+  border: 1.5px solid #B9D5F8;
+  white-space: nowrap; box-shadow: 0 8px 20px rgba(11,99,206,0.14);
   color-scheme: only light;
 }
 .bar-btn-main {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
   height: 48px; padding: 0 12px; border-radius: 999px;
-  background: var(--navy); color: #fff; font-weight: 800; font-size: 14.5px;
-  white-space: nowrap; box-shadow: 0 6px 18px rgba(11,27,61,0.22);
+  background: linear-gradient(135deg, #2563EB 0%, #0B63CE 55%, #0A4FB5 100%); color: #fff; font-weight: 800; font-size: 14.5px;
+  white-space: nowrap; box-shadow: 0 8px 20px rgba(11,99,206,0.35);
 }
 
 /* Lightbox with Pinch & Button Zoom */
@@ -394,6 +406,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 }
 .consent-label input[type="checkbox"] {
   width: 16px; height: 16px; flex: 0 0 auto; margin: 1px 0 0;
+  accent-color: var(--blue);
 }
 .consent-more {
   flex: 0 0 auto; padding: 0; margin: 0;
@@ -404,7 +417,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .consent-notice {
   margin: 8px 0 2px; padding: 11px 13px;
   border: 1px solid var(--line); border-radius: 8px;
-  background: #FAFBFD; color: #3A4560;
+  background: #F6FAFF; color: #3A4560;
   font-size: 12px; line-height: 1.7;
   max-height: 220px; overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -427,7 +440,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 <!-- Top Header -->
 <header class="topbar">
   <div class="brand-wrap" onclick="goView('home')">
-    <img class="brand-logo" src="assets/trivn_logo_white.png" alt="TRIVN 트리븐 센텀">
+    <img class="brand-logo" src="assets/trivn_logo_blue.png" alt="TRIVN 트리븐 센텀">
   </div>
   <div class="top-actions">
     <a class="icon-btn" href="tel:1555-2064" aria-label="전화상담">
@@ -544,7 +557,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
       <div class="hero-eyebrow">DOOSAN ENERBILITY · 1,644 HOUSEHOLDS</div>
       <h1 class="hero-title">공원의 가치와<br>센텀의 미래를 잇는 곳</h1>
       <p class="hero-desc">부산시민공원 1.7배 명장공원(약 78만㎡)을 품은 대단지</p>
-      <div class="hero-offer">입주시까지 1,000만원 · 선착순 동·호수 지정</div>
+      <div class="hero-offer">1차 계약금 300만원 · 선착순 동·호수 지정</div>
       <div class="hero-cta-row">
         <button class="btn-gold" onclick="scrollToHomeForm()" style="display:flex;align-items:center;justify-content:center;gap:7px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -564,23 +577,23 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
       <div class="sec-eyebrow">VISIT RESERVATION</div>
       <h2 class="sec-title" style="margin-bottom:4px;">방문 상담 예약</h2>
       <p class="sec-sub" style="margin-bottom:14px;">일정을 남겨주시면 확인 후 모델하우스 주소를 문자로 보내드립니다.</p>
-      <div style="margin-bottom:16px; border-radius:12px; overflow:hidden; border:1px solid var(--line); position:relative; background:#0B1B3D;">
+      <div style="margin-bottom:16px; border-radius:12px; overflow:hidden; border:1px solid var(--line); position:relative; background:#0B4EA8;">
         <video autoplay muted loop playsinline preload="metadata" poster="assets/modelhouse_wide.jpg" style="width:100%; display:block; aspect-ratio:16/9; object-fit:cover;">
           <source src="assets/modelhouse_wide.mp4" type="video/mp4">
         </video>
-        <div style="position:absolute; left:10px; bottom:10px; background:rgba(11,27,61,0.78); color:#fff; font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px; pointer-events:none;">실제 모델하우스 내부 · 방문예약 후 관람</div>
+        <div style="position:absolute; left:10px; bottom:10px; background:rgba(8,63,144,0.84); color:#fff; font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px; pointer-events:none;">실제 모델하우스 내부 · 방문예약 후 관람</div>
       </div>
       <form id="homeRsvForm" onsubmit="submitHomeRsv(event)" style="display:flex; flex-direction:column; gap:11px;">
-        <input id="hrName" type="text" required placeholder="성함 *" style="width:100%; padding:13px 14px; border:1px solid #D8DEE9; border-radius:8px; font-size:14.5px; font-family:inherit; background:#FAFBFD;">
-        <input id="hrPhone" type="tel" required placeholder="휴대폰 번호 * (010-0000-0000)" style="width:100%; padding:13px 14px; border:1px solid #D8DEE9; border-radius:8px; font-size:14.5px; font-family:inherit; background:#FAFBFD;">
+        <input id="hrName" type="text" required placeholder="성함 *" style="width:100%; padding:13px 14px; border:1px solid #CFE0F5; border-radius:8px; font-size:14.5px; font-family:inherit; background:#F6FAFF;">
+        <input id="hrPhone" type="tel" required placeholder="휴대폰 번호 * (010-0000-0000)" style="width:100%; padding:13px 14px; border:1px solid #CFE0F5; border-radius:8px; font-size:14.5px; font-family:inherit; background:#F6FAFF;">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <div>
             <label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin:0 0 4px 2px;">방문 희망일</label>
-            <input id="hrDate" type="text" required placeholder="방문 희망일 *" onfocus="this.type='date'; if(this.showPicker) try{this.showPicker();}catch(e){}" onblur="if(!this.value)this.type='text'" style="width:100%; padding:12px 11px; border:1px solid #D8DEE9; border-radius:8px; font-size:14px; font-family:inherit; background:#FAFBFD;">
+            <input id="hrDate" type="text" required placeholder="방문 희망일 *" onfocus="this.type='date'; if(this.showPicker) try{this.showPicker();}catch(e){}" onblur="if(!this.value)this.type='text'" style="width:100%; padding:12px 11px; border:1px solid #CFE0F5; border-radius:8px; font-size:14px; font-family:inherit; background:#F6FAFF;">
           </div>
           <div>
             <label style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin:0 0 4px 2px;">희망 시간</label>
-            <select id="hrTime" required style="width:100%; padding:12px 11px; border:1px solid #D8DEE9; border-radius:8px; font-size:14px; font-family:inherit; background:#FAFBFD;">
+            <select id="hrTime" required style="width:100%; padding:12px 11px; border:1px solid #CFE0F5; border-radius:8px; font-size:14px; font-family:inherit; background:#F6FAFF;">
             <option value="">희망 시간 선택</option>
             <option value="오전 10:00">오전 10:00</option>
             <option value="오전 10:30">오전 10:30</option>
@@ -601,7 +614,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
           </select>
           </div>
         </div>
-        <select id="hrType" style="width:100%; padding:13px 14px; border:1px solid #D8DEE9; border-radius:8px; font-size:14px; font-family:inherit; background:#FAFBFD;">
+        <select id="hrType" style="width:100%; padding:13px 14px; border:1px solid #CFE0F5; border-radius:8px; font-size:14px; font-family:inherit; background:#F6FAFF;">
           <option value="84㎡A">관심 타입 · 84㎡A</option>
           <option value="84㎡B">관심 타입 · 84㎡B</option>
           <option value="84㎡C">관심 타입 · 84㎡C</option>
@@ -653,9 +666,9 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
           <input id="hrConsentOpt" type="checkbox">
           <span>[선택] 이벤트·혜택 안내 등 홍보 목적의 연락 및 개인정보 이용에 동의합니다.</span>
         </label>
-        <button type="submit" style="width:100%; padding:15px; border-radius:8px; background:var(--navy); color:#fff; font-size:15px; font-weight:800; margin-top:2px;">방문 상담 예약하기</button>
+        <button type="submit" style="width:100%; padding:15px; border-radius:8px; background:linear-gradient(135deg, #2563EB 0%, #0B63CE 55%, #0A4FB5 100%); color:#fff; font-size:15px; font-weight:800; margin-top:2px; box-shadow:0 8px 20px rgba(11,99,206,0.28);">방문 상담 예약하기</button>
       </form>
-      <div id="hrDone" style="display:none; margin-top:14px; padding:14px; border-radius:8px; background:#EEF4FF; color:var(--navy); font-size:13.5px; font-weight:700; text-align:center;">
+      <div id="hrDone" style="display:none; margin-top:14px; padding:14px; border-radius:8px; background:#E8F2FF; color:#0B4FC0; font-size:13.5px; font-weight:700; text-align:center;">
         방문예약 접수가 완료되었습니다. 확인 후 모델하우스 주소를 문자로 보내드리겠습니다.
       </div>
       <p style="margin:12px 0 0; font-size:12.5px; color:var(--blue); font-weight:600; text-align:center;">
