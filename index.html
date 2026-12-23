@@ -1219,7 +1219,10 @@ body:not(.mode-all) .site-footer { display: none; }
     </div>
 
     <div class="card">
-      <img class="map-img" src="assets/loc_1.png" alt="1단지·2단지 현장 위치 약도" loading="lazy" decoding="async">
+      <div class="zoomable" onclick="openLightbox('assets/pos_map.jpg', '트리븐 센텀 광역 입지도')">
+        <img class="map-img" src="assets/pos_map.jpg" alt="트리븐 센텀 공식 광역 입지도" loading="lazy" decoding="async" style="display:block; width:100%;">
+        <span class="zoom-hint">터치하여 크게 보기</span>
+      </div>
       <div class="card-body">
         <h3 class="card-title">단지 현장 위치</h3>
         <p class="card-text">1단지: 부산 해운대구 반여동 1167-3 일원 / 2단지: 반여동 610-5 일원</p>
