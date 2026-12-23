@@ -216,10 +216,25 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .hero-bg {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: center 50%;
-  opacity: 0; transition: opacity 1.3s ease-in-out;
+  opacity: 0; transition: opacity 1.2s ease-in-out;
+  transform-origin: center 62%;
+  will-change: transform;
+  backface-visibility: hidden;
 }
-.hero-bg.hero-bg-night { object-position: center 62%; }
-.hero-bg.show { opacity: 1; }
+.hero-bg.hero-bg-pano { object-position: center 62%; animation: heroKenA 20s ease-in-out infinite alternate; }
+.hero-bg.hero-bg-library { object-position: center 60%; animation: heroKenB 20s ease-in-out infinite alternate; }
+.hero-bg.show { opacity: 1; z-index: 1; }
+@keyframes heroKenA {
+  0%   { transform: scale(1.05) translate3d(-1.5%, 0, 0); }
+  100% { transform: scale(1.15) translate3d(1.5%, 0, 0); }
+}
+@keyframes heroKenB {
+  0%   { transform: scale(1.15) translate3d(1.5%, 0, 0); }
+  100% { transform: scale(1.05) translate3d(-1.5%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg { animation: none !important; transform: none !important; transition: opacity .4s ease; }
+}
 .hero-panel {
   background: #FFFFFF;
   padding: 28px 22px 28px;
@@ -563,9 +578,8 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 <section class="view active" id="view-home">
   <div class="hero">
     <div class="hero-media">
-      <img class="hero-bg show" src="assets/trivn_c1.jpg" alt="트리븐 센텀 1단지 조감도">
-      <img class="hero-bg hero-bg-night" src="assets/cen_view.jpg" alt="센텀 일대 야경">
-      <img class="hero-bg" src="assets/trivn_c2.jpg" alt="트리븐 센텀 2단지 조감도">
+      <img class="hero-bg hero-bg-pano show" src="assets/hero_park_pano.jpg" alt="공원 속 트리븐 센텀 조감도">
+      <img class="hero-bg hero-bg-library" src="assets/hero_park_library.jpg" alt="명장공원 숲속도서관">
     </div>
     <div class="hero-panel">
       <div class="hero-inner">
@@ -1081,7 +1095,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 </div>
 
 <script>
-// Hero smooth crossfade
+// Hero slow Ken Burns crossfade (6.5s per slide, 1.2s fade)
 const heroSlides = document.querySelectorAll('.hero-bg');
 let heroIdx = 0;
 if (heroSlides.length > 1) {
@@ -1089,7 +1103,7 @@ if (heroSlides.length > 1) {
     heroSlides[heroIdx].classList.remove('show');
     heroIdx = (heroIdx + 1) % heroSlides.length;
     heroSlides[heroIdx].classList.add('show');
-  }, 4000);
+  }, 6500);
 }
 
 // Floating Top Button
