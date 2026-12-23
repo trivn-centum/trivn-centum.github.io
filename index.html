@@ -315,11 +315,19 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .hub-card-name { font-size: 15px; font-weight: 800; color: var(--text); }
 .hub-card-desc { font-size: 12px; color: var(--muted); }
 
-/* Premium Typography Header Cards (deep navy, no raster images) */
+/* Premium Typography Header Cards (deep navy title band + clean official photo banner) */
 .prem-card {
   background: #fff; border-radius: 16px; overflow: hidden;
   border: 1px solid var(--line); margin-bottom: 14px;
   box-shadow: 0 8px 24px rgba(4,24,77,0.08);
+}
+.prem-photo {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  background: #E9EEF6;
+}
+.prem-photo img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
 }
 .prem-head {
   position: relative; overflow: hidden;
@@ -841,6 +849,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
+      <div class="prem-photo"><img src="assets/park_garden.jpg" alt="명장공원 예술정원 조감도" loading="lazy" decoding="async"></div>
       <div class="prem-head">
         <div class="prem-kicker"><span class="prem-num">PREMIUM 01 · 공원의 가치</span></div>
         <h3 class="prem-name">부산시민공원 1.7배의 규모!</h3>
@@ -854,6 +863,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
+      <div class="prem-photo"><img src="assets/cen_busan_night.jpg" alt="광안대교와 센텀시티가 보이는 부산 야경" loading="lazy" decoding="async"></div>
       <div class="prem-head">
         <div class="prem-kicker"><span class="prem-num">PREMIUM 02 · 센텀의 비전</span></div>
         <h3 class="prem-name">센텀2지구의 배후 주거지!</h3>
@@ -867,6 +877,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
+      <div class="prem-photo"><img src="assets/park_library.jpg" alt="명장공원 숲속도서관 조감도" loading="lazy" decoding="async"></div>
       <div class="prem-head">
         <div class="prem-kicker"><span class="prem-num">PREMIUM 03 · 우수한 교육</span></div>
         <h3 class="prem-name">동래권 학군과 센텀2지구 교육특구!</h3>
@@ -880,6 +891,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
+      <div class="prem-photo"><img src="assets/cen_view.jpg" alt="수영강과 센텀 일대 야경" loading="lazy" decoding="async"></div>
       <div class="prem-head">
         <div class="prem-kicker"><span class="prem-num">PREMIUM 04 · 더커진 센텀</span></div>
         <h3 class="prem-name">부산의 미래와 교통 인프라 집중!</h3>
@@ -893,6 +905,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
+      <div class="prem-photo"><img src="assets/park_forest.jpg" alt="명장공원 포레스트워크 조감도" loading="lazy" decoding="async"></div>
       <div class="prem-head">
         <div class="prem-kicker"><span class="prem-num">PREMIUM 05 · 다갖춘 단지</span></div>
         <h3 class="prem-name">밖은 예술 공원, 안은 품격 단지!</h3>
@@ -906,6 +919,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
+      <div class="prem-photo"><img src="assets/hero_park_pano.jpg" alt="공원 속 트리븐 센텀 단지 조감도" loading="lazy" decoding="async"></div>
       <div class="prem-head">
         <div class="prem-kicker"><span class="prem-num">PREMIUM 06 · 신뢰의 두산그룹</span></div>
         <h3 class="prem-name">서울숲 트리마제의 두산에너빌리티!</h3>
