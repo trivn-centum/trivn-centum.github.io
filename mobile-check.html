@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>mobile check 390</title>
+<style>
+body{margin:0;background:#1b2430;font-family:sans-serif;display:flex;gap:16px;padding:16px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:6px;color:#9fb3c8;font-size:12px}
+.phone{width:390px;height:844px;border:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+</style></head>
+<body>
+<div class="col"><div>390×844 (top, above the fold)</div><iframe class="phone" src="https://trivn-centum.github.io/?m=1" id="f1"></iframe></div>
+<div class="col"><div>390×844 (scrolled 480 · hero→reservation)</div><iframe class="phone" src="https://trivn-centum.github.io/?m=2" id="f2"></iframe></div>
+<div class="col"><div>390 wide · full hero + form</div><iframe class="phone" src="https://trivn-centum.github.io/?m=3" id="f3" style="height:1500px"></iframe></div>
+<script>
+document.getElementById('f2').addEventListener('load', function(){
+  setTimeout(function(){ try { document.getElementById('f2').contentWindow.scrollTo(0, 480); } catch(e){} }, 700);
+});
+</script>
+</body></html>
