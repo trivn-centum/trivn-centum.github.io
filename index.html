@@ -618,7 +618,7 @@ body:not(.mode-all) .site-footer { display: none; }
 <!-- Clean Text Category Bar -->
 <nav class="catbar" aria-label="카테고리">
   <button class="cat-link active" data-view="view-home" onclick="goView('view-home')">홈</button>
-  <button class="cat-link" data-view="view-reserve" onclick="goReserve()">방문예약</button>
+  <button class="cat-link" data-view="view-reserve" onclick="goView('view-reserve')">방문예약</button>
   <button class="cat-link" data-view="view-premium" onclick="goView('view-premium')">프리미엄</button>
   <button class="cat-link" data-view="view-park" onclick="goView('view-park')">명장공원</button>
   <button class="cat-link" data-view="view-centum" onclick="goView('view-centum')">센텀2지구</button>
@@ -1728,9 +1728,7 @@ stage.addEventListener('touchmove', e => {
 
     const nextIdx = dx < 0 ? idx + 1 : idx - 1;
     if (nextIdx < 0 || nextIdx >= order.length) return;
-    const nextId = order[nextIdx];
-    if (nextId === 'view-reserve') goReserve();
-    else goView(nextId);
+    goView(order[nextIdx]);
   }, { passive: true });
 })();
 </script>
