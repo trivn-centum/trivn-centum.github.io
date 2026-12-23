@@ -315,31 +315,115 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
 .hub-card-name { font-size: 15px; font-weight: 800; color: var(--text); }
 .hub-card-desc { font-size: 12px; color: var(--muted); }
 
-/* Premium Cards */
+/* Premium Typography Header Cards (deep navy, no raster images) */
 .prem-card {
-  background: #fff; border-radius: 14px; overflow: hidden;
+  background: #fff; border-radius: 16px; overflow: hidden;
   border: 1px solid var(--line); margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(4,24,77,0.08);
 }
-.prem-banner { position: relative; height: 150px; overflow: hidden; }
-.prem-banner img { width: 100%; height: 100%; object-fit: cover; }
-.prem-banner-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(4,24,77,0.04) 0%, rgba(4,24,77,0.80) 100%);
-  padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
+.prem-head {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0A2463 0%, #04184D 62%, #031238 100%);
+  color: #fff; padding: 19px 18px 21px;
+  border-bottom: 1px solid rgba(216,188,132,0.55);
 }
-.prem-num { font-size: 11px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.1em; }
-.prem-name { font-size: 18px; font-weight: 800; margin-top: 2px; }
-.prem-list { list-style: none; padding: 14px 16px; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+.prem-head::after {
+  content: ""; position: absolute; right: -46px; top: -70px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(143,166,204,0.26) 0%, rgba(143,166,204,0) 68%);
+  pointer-events: none;
+}
+.prem-kicker {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 9px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.13em; line-height: 1;
+  color: #D8BC84;
+}
+.prem-kicker::before { content: ""; width: 18px; height: 1px; background: #D8BC84; flex: 0 0 auto; }
+.prem-kicker::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(216,188,132,0.7) 0%, rgba(216,188,132,0) 100%);
+}
+.prem-num { white-space: nowrap; }
+.prem-name {
+  position: relative; z-index: 1;
+  display: block; margin: 11px 0 0; padding-right: 40px;
+  font-size: 21px; font-weight: 800; line-height: 1.32;
+  letter-spacing: -0.025em; color: #FFFFFF; word-break: keep-all;
+}
+.prem-ghost {
+  position: absolute; right: 12px; bottom: -16px; z-index: 0;
+  font-size: 78px; font-weight: 900; line-height: 1; letter-spacing: -0.04em;
+  color: rgba(255,255,255,0.07); pointer-events: none; user-select: none;
+}
+.prem-list { list-style: none; padding: 15px 18px 16px; margin: 0; display: flex; flex-direction: column; gap: 7px; background: #fff; }
 .prem-list li { font-size: 13.5px; color: #2D3546; padding-left: 12px; position: relative; }
 .prem-list li::before { content: "•"; position: absolute; left: 0; color: var(--blue); font-weight: 800; }
+@media (min-width: 640px) {
+  .prem-head { padding: 23px 24px 25px; }
+  .prem-name { font-size: 23px; }
+  .prem-ghost { font-size: 92px; right: 16px; }
+}
 
-/* Park & Centum Grids */
+/* Centum Feature Cards (navy typography, no photos) */
+.cen-feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+.cen-feature {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 11px;
+  min-height: 108px; padding: 14px 13px 15px;
+  background: linear-gradient(135deg, #0A2463 0%, #04184D 62%, #031238 100%);
+  border-radius: 12px; border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 8px 20px rgba(4,24,77,0.16); color: #fff;
+}
+.cen-feature::after {
+  content: ""; position: absolute; right: -34px; top: -46px; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(143,166,204,0.24) 0%, rgba(143,166,204,0) 70%);
+  pointer-events: none;
+}
+.cen-feature-k {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px;
+  background: rgba(255,255,255,0.10); border: 1px solid rgba(216,188,132,0.55);
+  font-size: 9.5px; font-weight: 800; letter-spacing: 0.13em; line-height: 1.2; color: #D8BC84;
+}
+.cen-feature-t { position: relative; z-index: 1; font-size: 15.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; word-break: keep-all; }
+.cen-feature-d { position: relative; z-index: 1; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: rgba(255,255,255,0.72); }
+@media (min-width: 640px) {
+  .cen-feature { min-height: 118px; padding: 17px 18px 18px; }
+  .cen-feature-t { font-size: 17px; }
+}
+
+/* Park, Centum & Community Grids */
 .two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .photo-tile {
   background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 4px 14px rgba(4,24,77,0.05);
 }
-.photo-tile img { width: 100%; height: 115px; object-fit: cover; }
-.photo-tile-label { padding: 9px 10px; font-size: 13px; font-weight: 700; text-align: center; }
+.photo-tile img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+.photo-tile-label { padding: 9px 10px; font-size: 13px; font-weight: 700; text-align: center; letter-spacing: -0.01em; }
+.comm-wide-img { width: 100%; max-width: 430px; margin: 0 auto; }
+.map-img { width: 100%; max-width: 536px; margin: 0 auto; }
+
+/* Map App Links */
+.map-links { display: flex; gap: 8px; margin-top: 13px; }
+.map-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 11px 8px; border-radius: 10px;
+  font-size: 13px; font-weight: 800; letter-spacing: -0.01em; text-align: center;
+}
+.map-btn-kakao { background: #FEE500; color: #191919; }
+.map-btn-naver { background: #03C75A; color: #FFFFFF; }
+
+/* Complex Summary: single labeled aerial + two info cards */
+.complex-cap { padding: 11px 14px; text-align: center; }
+.complex-cap .card-text { font-weight: 600; word-break: keep-all; }
+.complex-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+.complex-info-card .kv-k { flex: 0 0 70px; }
+.complex-info-card .kv-v { font-size: 13px; word-break: keep-all; }
+@media (min-width: 640px) {
+  .complex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+  .complex-info-card { margin-bottom: 14px; }
+}
 
 .valley-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
 .valley-item {
@@ -767,12 +851,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
-      <div class="prem-banner">
-        <img src="assets/prem_park.jpg" alt="공원의 가치">
-        <div class="prem-banner-overlay">
-          <span class="prem-num">PREMIUM 01 · 공원의 가치</span>
-          <span class="prem-name">부산시민공원 1.7배의 규모!</span>
-        </div>
+      <div class="prem-head">
+        <div class="prem-kicker"><span class="prem-num">PREMIUM 01 · 공원의 가치</span></div>
+        <h3 class="prem-name">부산시민공원 1.7배의 규모!</h3>
+        <span class="prem-ghost" aria-hidden="true">01</span>
       </div>
       <ul class="prem-list">
         <li>약 78만㎡(23만여 평) 공원과 도심 인프라를 누리는 1,644세대</li>
@@ -782,12 +864,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
-      <div class="prem-banner">
-        <img src="assets/prem_vision.jpg" alt="센텀의 비전">
-        <div class="prem-banner-overlay">
-          <span class="prem-num">PREMIUM 02 · 센텀의 비전</span>
-          <span class="prem-name">센텀2지구의 배후 주거지!</span>
-        </div>
+      <div class="prem-head">
+        <div class="prem-kicker"><span class="prem-num">PREMIUM 02 · 센텀의 비전</span></div>
+        <h3 class="prem-name">센텀2지구의 배후 주거지!</h3>
+        <span class="prem-ghost" aria-hidden="true">02</span>
       </div>
       <ul class="prem-list">
         <li>2단지 동측 경계에서 센텀2지구 진입도로까지 약 320m 직선거리</li>
@@ -797,12 +877,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
-      <div class="prem-banner">
-        <img src="assets/prem_edu.jpg" alt="우수한 교육">
-        <div class="prem-banner-overlay">
-          <span class="prem-num">PREMIUM 03 · 우수한 교육</span>
-          <span class="prem-name">동래권 학군과 센텀2지구 교육특구!</span>
-        </div>
+      <div class="prem-head">
+        <div class="prem-kicker"><span class="prem-num">PREMIUM 03 · 우수한 교육</span></div>
+        <h3 class="prem-name">동래권 학군과 센텀2지구 교육특구!</h3>
+        <span class="prem-ghost" aria-hidden="true">03</span>
       </div>
       <ul class="prem-list">
         <li>동래권 학군 입지와 센텀2지구 완성 시 기대되는 미래 교육환경</li>
@@ -812,12 +890,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
-      <div class="prem-banner">
-        <img src="assets/prem_traffic.jpg" alt="더커진 센텀">
-        <div class="prem-banner-overlay">
-          <span class="prem-num">PREMIUM 04 · 더커진 센텀</span>
-          <span class="prem-name">부산의 미래와 교통 인프라 집중!</span>
-        </div>
+      <div class="prem-head">
+        <div class="prem-kicker"><span class="prem-num">PREMIUM 04 · 더커진 센텀</span></div>
+        <h3 class="prem-name">부산의 미래와 교통 인프라 집중!</h3>
+        <span class="prem-ghost" aria-hidden="true">04</span>
       </div>
       <ul class="prem-list">
         <li>센텀시티~재송~센텀2지구로 이어지는 수영강 주거 벨트의 새로운 중심</li>
@@ -827,12 +903,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
-      <div class="prem-banner">
-        <img src="assets/prem_complex.jpg" alt="다갖춘 단지">
-        <div class="prem-banner-overlay">
-          <span class="prem-num">PREMIUM 05 · 다갖춘 단지</span>
-          <span class="prem-name">밖은 예술 공원, 안은 품격 단지!</span>
-        </div>
+      <div class="prem-head">
+        <div class="prem-kicker"><span class="prem-num">PREMIUM 05 · 다갖춘 단지</span></div>
+        <h3 class="prem-name">밖은 예술 공원, 안은 품격 단지!</h3>
+        <span class="prem-ghost" aria-hidden="true">05</span>
       </div>
       <ul class="prem-list">
         <li>아트센터, 예술정원, 숲속도서관, 축구장 등 내 집 앞의 특별한 일상</li>
@@ -842,12 +916,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="prem-card">
-      <div class="prem-banner">
-        <img src="assets/prem_brand.jpg" alt="신뢰의 두산그룹">
-        <div class="prem-banner-overlay">
-          <span class="prem-num">PREMIUM 06 · 신뢰의 두산그룹</span>
-          <span class="prem-name">서울숲 트리마제의 두산에너빌리티!</span>
-        </div>
+      <div class="prem-head">
+        <div class="prem-kicker"><span class="prem-num">PREMIUM 06 · 신뢰의 두산그룹</span></div>
+        <h3 class="prem-name">서울숲 트리마제의 두산에너빌리티!</h3>
+        <span class="prem-ghost" aria-hidden="true">06</span>
       </div>
       <ul class="prem-list">
         <li>두산그룹이 부산에 처음 선보이는 주거문화의 새로운 패러다임</li>
@@ -915,10 +987,10 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="two-grid">
-      <div class="photo-tile"><img src="assets/park_t1.jpg" alt="포레스트워크"><div class="photo-tile-label">포레스트워크</div></div>
-      <div class="photo-tile"><img src="assets/park_t2.jpg" alt="예술정원"><div class="photo-tile-label">예술정원</div></div>
-      <div class="photo-tile"><img src="assets/park_t3.jpg" alt="숲속도서관"><div class="photo-tile-label">숲속도서관</div></div>
-      <div class="photo-tile"><img src="assets/park_t4.jpg" alt="축구장"><div class="photo-tile-label">축구장</div></div>
+      <div class="photo-tile"><img src="assets/park_forest.jpg" alt="포레스트워크 조감도" loading="lazy" decoding="async"><div class="photo-tile-label">포레스트워크</div></div>
+      <div class="photo-tile"><img src="assets/park_garden.jpg" alt="예술정원 조감도" loading="lazy" decoding="async"><div class="photo-tile-label">예술정원</div></div>
+      <div class="photo-tile"><img src="assets/park_library.jpg" alt="숲속도서관 조감도" loading="lazy" decoding="async"><div class="photo-tile-label">숲속도서관</div></div>
+      <div class="photo-tile"><img src="assets/park_plaza.jpg" alt="예술광장 조감도" loading="lazy" decoding="async"><div class="photo-tile-label">예술광장</div></div>
     </div>
   </div>
 </section>
@@ -952,10 +1024,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="card">
-      <div class="zoomable" onclick="openLightbox('assets/cen_aerial.jpg', '센텀2지구 도시첨단산업단지 조감도')">
-        <img src="assets/cen_aerial.jpg" alt="센텀2지구 도시첨단산업단지 조감도">
-        <span class="zoom-hint">터치하여 크게 보기</span>
-      </div>
+      <img src="assets/cen_busan_night.jpg" alt="광안대교와 센텀시티가 보이는 부산 야경" loading="lazy" decoding="async">
       <div class="card-body">
         <h3 class="card-title">센텀2지구 도시첨단산업단지 조성사업</h3>
         <div class="kv-row"><span class="kv-k">면적</span><span class="kv-v">약 191만㎡ (약 58만 평)</span></div>
@@ -978,9 +1047,17 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
       </div>
     </div>
 
-    <div class="two-grid" style="margin-bottom:14px;">
-      <div class="photo-tile"><img src="assets/cen_ai.jpg" alt="AI·ICT 클러스터"><div class="photo-tile-label">AI · ICT · 로봇</div></div>
-      <div class="photo-tile"><img src="assets/cen_esc.jpg" alt="첨단 업무지구"><div class="photo-tile-label">글로벌 첨단 업무지구</div></div>
+    <div class="cen-feature-grid">
+      <div class="cen-feature">
+        <span class="cen-feature-k">FUTURE INDUSTRY</span>
+        <div class="cen-feature-t">AI · ICT · 로봇</div>
+        <div class="cen-feature-d">첨단산업 클러스터</div>
+      </div>
+      <div class="cen-feature">
+        <span class="cen-feature-k">GLOBAL BUSINESS</span>
+        <div class="cen-feature-t">글로벌 첨단 업무지구</div>
+        <div class="cen-feature-d">산학연 혁신거점</div>
+      </div>
     </div>
 
     <div class="card">
@@ -1009,28 +1086,28 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="card">
-      <div class="zoomable" onclick="openLightbox('assets/trivn_c1.jpg', '트리븐 센텀 1단지 조감도')">
-        <img src="assets/trivn_c1.jpg" alt="1단지 조감도">
-        <span class="zoom-hint">터치하여 크게 보기</span>
-      </div>
-      <div class="card-body">
-        <h3 class="card-title">트리븐 센텀 1단지 (852세대)</h3>
-        <div class="kv-row"><span class="kv-k">사업위치</span><span class="kv-v">부산 해운대구 반여동 1167-3 일원</span></div>
-        <div class="kv-row"><span class="kv-k">대지면적</span><span class="kv-v">36,336㎡</span></div>
-        <div class="kv-row"><span class="kv-k">공급타입</span><span class="kv-v">75㎡ · 84㎡A·B·C · 114㎡</span></div>
+      <img src="assets/complex_aerial.jpg" alt="1·2단지 · 명장예술공원 · 수영강 · 센텀2지구 위치 조감도 (CG)" loading="lazy" decoding="async">
+      <div class="card-body complex-cap">
+        <p class="card-text">1·2단지 · 명장예술공원 · 수영강 · 센텀2지구 위치 조감도 (CG)</p>
       </div>
     </div>
 
-    <div class="card">
-      <div class="zoomable" onclick="openLightbox('assets/trivn_c2.jpg', '트리븐 센텀 2단지 조감도')">
-        <img src="assets/trivn_c2.jpg" alt="2단지 조감도">
-        <span class="zoom-hint">터치하여 크게 보기</span>
+    <div class="complex-grid">
+      <div class="card complex-info-card">
+        <div class="card-body">
+          <h3 class="card-title">트리븐 센텀 1단지 (852세대)</h3>
+          <div class="kv-row"><span class="kv-k">사업위치</span><span class="kv-v">부산 해운대구 반여동 1167-3 일원</span></div>
+          <div class="kv-row"><span class="kv-k">대지면적</span><span class="kv-v">36,336㎡</span></div>
+          <div class="kv-row"><span class="kv-k">공급타입</span><span class="kv-v">75㎡ · 84㎡A·B·C · 114㎡</span></div>
+        </div>
       </div>
-      <div class="card-body">
-        <h3 class="card-title">트리븐 센텀 2단지 (792세대)</h3>
-        <div class="kv-row"><span class="kv-k">사업위치</span><span class="kv-v">부산 해운대구 반여동 610-5 일원</span></div>
-        <div class="kv-row"><span class="kv-k">대지면적</span><span class="kv-v">33,976㎡</span></div>
-        <div class="kv-row"><span class="kv-k">공급타입</span><span class="kv-v">75㎡ · 84㎡A·B·C · 114㎡</span></div>
+      <div class="card complex-info-card">
+        <div class="card-body">
+          <h3 class="card-title">트리븐 센텀 2단지 (792세대)</h3>
+          <div class="kv-row"><span class="kv-k">사업위치</span><span class="kv-v">부산 해운대구 반여동 610-5 일원</span></div>
+          <div class="kv-row"><span class="kv-k">대지면적</span><span class="kv-v">33,976㎡</span></div>
+          <div class="kv-row"><span class="kv-k">공급타입</span><span class="kv-v">75㎡ · 84㎡A·B·C · 114㎡</span></div>
+        </div>
       </div>
     </div>
 
@@ -1045,7 +1122,7 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
       <div class="photo-tile"><img src="assets/comm_2.jpg" alt="사우나"><div class="photo-tile-label">단지별 힐링 사우나</div></div>
     </div>
     <div class="card">
-      <img src="assets/comm_3.jpg" alt="휘트니스 투시도">
+      <img class="comm-wide-img" src="assets/comm_3.jpg" alt="휘트니스 투시도" loading="lazy" decoding="async">
       <div class="card-body">
         <div class="chip-wrap" style="margin-top:0;">
           <span class="chip">휘트니스 · GX룸</span>
@@ -1105,13 +1182,14 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
     </div>
 
     <div class="card">
-      <div class="zoomable" onclick="openLightbox('assets/loc_1.png', '1단지·2단지 현장 위치 약도')">
-        <img src="assets/loc_1.png" alt="현장 위치 약도">
-        <span class="zoom-hint">크게 보기</span>
-      </div>
+      <img class="map-img" src="assets/loc_1.png" alt="1단지·2단지 현장 위치 약도" loading="lazy" decoding="async">
       <div class="card-body">
         <h3 class="card-title">단지 현장 위치</h3>
         <p class="card-text">1단지: 부산 해운대구 반여동 1167-3 일원 / 2단지: 반여동 610-5 일원</p>
+        <div class="map-links">
+          <a class="map-btn map-btn-kakao" href="https://map.kakao.com/link/search/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EB%B0%98%EC%97%AC%EB%8F%99%201167-3" target="_blank" rel="noopener">카카오맵 길찾기</a>
+          <a class="map-btn map-btn-naver" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EB%B0%98%EC%97%AC%EB%8F%99%201167-3" target="_blank" rel="noopener">네이버지도 길찾기</a>
+        </div>
       </div>
     </div>
 
@@ -1170,9 +1248,12 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // Page switching navigation (홈 = full scroll flow, others = dedicated page)
+let spyLockUntil = 0;
+function lockSpy(ms) { spyLockUntil = Date.now() + (ms || 700); }
 function goView(id, scrollElId) {
   const target = document.getElementById(id) || document.getElementById('view-' + id);
   if (!target) return;
+  lockSpy(750);
   if (target.id === 'view-home') {
     document.body.classList.add('mode-all');
   } else {
@@ -1193,7 +1274,34 @@ function goView(id, scrollElId) {
   } else {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+  if (target.id === 'view-home' && !scrollElId) runScrollSpy();
 }
+
+// Scroll-spy for the top category bar (home full-scroll flow)
+function runScrollSpy() {
+  if (!document.body.classList.contains('mode-all')) return;
+  if (Date.now() < spyLockUntil) return;
+  const secs = Array.from(document.querySelectorAll('.view')).filter(s => document.querySelector('.cat-link[data-view="' + s.id + '"]'));
+  if (!secs.length) return;
+  const offset = 102 + 36; // fixed topbar(62) + catbar(40) + breathing room
+  let current = secs[0];
+  for (const s of secs) {
+    if (s.getBoundingClientRect().top <= offset) current = s;
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 12) current = secs[secs.length - 1];
+  const btn = document.querySelector('.cat-link[data-view="' + current.id + '"]');
+  if (!btn || btn.classList.contains('active')) return;
+  document.querySelectorAll('.cat-link[data-view]').forEach(b => b.classList.toggle('active', b === btn));
+  btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+let spyTicking = false;
+window.addEventListener('scroll', () => {
+  if (spyTicking) return;
+  spyTicking = true;
+  requestAnimationFrame(() => { spyTicking = false; runScrollSpy(); });
+}, { passive: true });
+window.addEventListener('resize', runScrollSpy, { passive: true });
+window.addEventListener('load', runScrollSpy);
 
 // Drawer
 function openDrawer() { document.getElementById('drawer').classList.add('open'); }
