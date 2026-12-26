@@ -1597,6 +1597,41 @@ function sendToAppsScript(d) {
     }).catch(function(){});
   } catch (err) {}
 }
+// 방문자 로그(내부 확인용) — 화면에 표시하지 않고 새 구글 폼으로 조용히 기록
+const VISIT_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSfE_kP5sYoWL3ToHtqoOaPNuut-kAbC3nbh62TIJ2az169zAQ/formResponse';
+const VISIT_ENTRY = { source: 'entry.896451896', path: 'entry.561566141', device: 'entry.362883151', screen: 'entry.1502744037' };
+function logVisit() {
+  try {
+    try {
+      if (sessionStorage.getItem('trivn_visit_logged_v1')) return;
+      sessionStorage.setItem('trivn_visit_logged_v1', '1');
+    } catch (e) {}
+    const q = new URLSearchParams(location.search);
+    let src = q.get('from') || q.get('utm_source') || '';
+    if (!src && document.referrer) {
+      try {
+        const h = new URL(document.referrer).hostname;
+        if (h && h !== location.hostname) src = h;
+      } catch (e) {}
+    }
+    if (!src) src = 'direct';
+    const ua = navigator.userAgent || '';
+    const dev = (window.innerWidth <= 768 || /Mobi|Android|iPhone|iPad/i.test(ua)) ? 'mobile' : 'desktop';
+    const body = new URLSearchParams();
+    body.append(VISIT_ENTRY.source, src.slice(0, 200));
+    body.append(VISIT_ENTRY.path, location.pathname + location.search);
+    body.append(VISIT_ENTRY.device, dev);
+    body.append(VISIT_ENTRY.screen, window.innerWidth + 'x' + window.innerHeight);
+    fetch(VISIT_FORM_ACTION, {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: body.toString()
+    }).catch(function(){});
+  } catch (e) {}
+}
+window.addEventListener('load', function() { setTimeout(logVisit, 800); });
 // 전화번호는 하이픈 형식으로 보냅니다(시트가 숫자로 바꿔 앞 0을 잃지 않도록)
 function normPhone(p) {
   const raw = String(p || '').trim();
