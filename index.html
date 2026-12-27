@@ -277,6 +277,16 @@ body:not(.mode-all) .view.active { display: block; padding-bottom: calc(96px + e
   background: #FFFFFF; color: #04184D;
   border: 1.5px solid #04184D; font-weight: 800; font-size: 14.5px;
 }
+/* Inline dual benefit banner (formerly popup) */
+.hero-benefit {
+  display: block; padding: 0; background: #04184D; text-align: inherit;
+  max-width: 420px; width: 100%; margin: 18px auto 0;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(4, 24, 77, 0.14);
+  border: 1px solid rgba(4, 24, 77, 0.10);
+  cursor: pointer;
+}
+.hero-benefit img { width: 100%; height: auto; display: block; }
 @media (max-width: 640px) {
   .hero-media { aspect-ratio: 2 / 1; }
   .hero-panel { padding: 22px 18px 24px; }
@@ -737,6 +747,9 @@ body:not(.mode-all) .site-footer { display: none; }
             <span>1555-2064</span>
           </a>
         </div>
+        <button type="button" class="hero-benefit" onclick="scrollToHomeForm()" aria-label="주말 한정 코스트코 회원권 및 직영계약 신세계 상품권 100만원 안내 — 방문 상담 예약으로 이동">
+          <img src="assets/popup_weekend_costco.png?v=1226v4" alt="트리븐 센텀 주말 한정 코스트코 회원권 및 직영계약 신세계 상품권 100만원 안내">
+        </button>
       </div>
     </div>
   </div>
@@ -1509,12 +1522,15 @@ function hidePopupToday() {
   try { localStorage.setItem(popupTodayKey(), '1'); } catch (err) {}
   closePopup();
 }
+// 자동 팝업 꺼둠(2026-12-27): 혜택 이미지는 히어로 CTA 바로 아래 인라인 배너로 배치.
+// 다시 팝업으로 열려면 POPUP_AUTO_OPEN = true 로 바꾸면 됩니다.
+const POPUP_AUTO_OPEN = false;
 function initPopup() {
   const modal = document.getElementById('popupModal');
   if (!modal) return;
   let hiddenToday = false;
   try { hiddenToday = localStorage.getItem(popupTodayKey()) === '1'; } catch (err) {}
-  if (!hiddenToday) openPopup();
+  if (POPUP_AUTO_OPEN && !hiddenToday) openPopup();
   modal.addEventListener('click', function (e) { if (e.target === modal) closePopup(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && modal.classList.contains('open')) closePopup();
